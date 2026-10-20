@@ -1,0 +1,15 @@
+2026-10-20 WEB01–WEB05
+TypeScript check: PASS
+Production build: PASS
+Figma sections: 5 / rendered sections: 5
+Visible assets: 8 local images, all loaded successfully
+1920px: source section heights 1333 / 524 / 980 / 2600 / 1114px matched within 2px
+390px and 320px: no horizontal overflow
+Menu dialog and section navigation: PASS
+Image dialog and Escape close: PASS
+Light/dark theme: PASS
+CTA project anchor: PASS
+Hero parallax: verified non-zero transform during scroll
+Console errors: 0
+Each image has descriptive Korean alt text.
+Preview: http://127.0.0.1:5180/
