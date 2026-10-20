@@ -21,10 +21,6 @@ function AnimatedText({ text }: { text: string }) {
 function RollingText({ text }: { text: string }) {
   return <span className="rolling-text"><span>{text}</span><span aria-hidden="true">{text}</span></span>
 }
-function ImageRibbon({ position }: { position: string }) {
-  const images = position.includes('left') ? [projects[0], gallery[0], gallery[1]] : [gallery[2], projects[2], gallery[3]]
-  return <div className={`hero-ribbon ${position}`} aria-hidden="true"><div className="ribbon-track">{[0, 1].map(copy => <div className="ribbon-set" key={copy}>{images.map(item => <img key={item.image} src={asset(item.image)} alt="" decoding="async" />)}</div>)}</div></div>
-}
 type Work = { title: string; image: string; label: string; alt: string; crop?: boolean }
 
 function SectionHeader({ number, label, aside }: { number: string; label: string; aside: string }) {
@@ -117,7 +113,6 @@ function App() {
     <main>
       <section id="home" ref={hero} className="hero" aria-labelledby="hero-title" data-figma-node="7361:258">
         <img className="hero-portrait" src={asset('hero')} alt="빨간 니트를 입고 고개를 돌린 여성의 패션 포트레이트" width="868" height="1024" fetchPriority="high" />
-        <ImageRibbon position="far-left" /><ImageRibbon position="inner-left" /><ImageRibbon position="inner-right" /><ImageRibbon position="far-right" />
         <div className="hero-copy"><p className="hero-name reveal">WOOSEOK JIN.</p><h1 id="hero-title"><AnimatedText text="BETWEEN" /><br /><AnimatedText text="ART & LOGIC" /></h1><p className="hero-tagline reveal">Translating brand philosophy into visual language.</p></div>
       </section>
       <section id="about" className="section about" aria-labelledby="about-title" data-figma-node="7387:295">
