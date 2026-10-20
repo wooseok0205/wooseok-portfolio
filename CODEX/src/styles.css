@@ -66,3 +66,28 @@ a:hover .rolling-text>span,a:focus-visible .rolling-text>span,.work-card:hover .
 @keyframes navigation-arrive{from{opacity:0;transform:translate(-50%,-26px);filter:blur(6px)}to{opacity:1;transform:translate(-50%,0);filter:blur(0)}}
 @media(hover:hover) and (pointer:fine){.hero-portrait{transform:translate3d(calc(-50% + var(--pointer-x,0px)),calc(var(--parallax,0px) + var(--pointer-y,0px)),0) scale(1.035)}}
 @media(prefers-reduced-motion:reduce){.navigation{animation:none;opacity:1;filter:none;transform:translateX(-50%)}.hero-portrait{transform:translateX(-50%)!important}}
+
+/* Restore the supplied 1920 x 1333 hero composition. */
+.hero h1{font-style:normal;letter-spacing:0}
+@media(min-width:768px){
+  .hero{height:69.427083vw;min-height:0;max-height:none}
+  .hero-portrait{left:50%;top:13.653413%;width:50.520833%;height:86.346587%;object-fit:cover}
+  .hero-copy{left:4.427083%;top:56.864216%;bottom:auto;width:91.111111%;gap:1.041667vw}
+  .hero-name{font-size:2.222222vw;line-height:1.05}
+  .hero h1{font-size:10.277778vw;line-height:1.05}
+  .hero-tagline{font-size:2.083333vw;line-height:1.45;letter-spacing:.041667vw}
+  .navigation{top:2.604167vw;width:clamp(320px,26.388889vw,633px);border-radius:max(24px,2.5vw)}
+  .navigation-bar{height:max(48px,3.59375vw);padding:0 .833333vw;gap:1.388889vw}
+  .nav-brand{font-size:clamp(26px,2.083333vw,50px);font-style:normal;line-height:1.05}
+  .nav-icon,.nav-icon:last-child{width:max(36px,3.333333vw);height:max(40px,3.177083vw);font-size:max(24px,1.944444vw)}
+  .menu-toggle span{width:max(25px,1.666667vw)}
+}
+@media(hover:hover) and (pointer:fine){.hero-portrait{transform:translate3d(calc(-50% + var(--pointer-x,0px)),calc(var(--parallax,0px) + var(--pointer-y,0px)),0)}}
+@media(max-width:767px){
+  .hero{height:85svh;min-height:620px;max-height:980px}
+  .hero-portrait{width:100%;height:auto;top:auto;bottom:0;object-fit:contain}
+  .hero-copy{top:auto;bottom:4%;gap:12px}
+  .hero h1{font-size:clamp(44px,12.5vw,76px);line-height:1.05}
+  .hero-name{font-size:22px}
+  .hero-tagline{font-size:18px;line-height:1.45}
+}
