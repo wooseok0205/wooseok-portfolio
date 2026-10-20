@@ -41,6 +41,7 @@ function App() {
   const [preview, setPreview] = useState<Work | null>(null)
   const menuPanel = useRef<HTMLDivElement>(null)
   const navigationRef = useRef<HTMLElement>(null)
+  const navMotion = useRef<HTMLDivElement>(null)
   const lightbox = useRef<HTMLDialogElement>(null)
   const hero = useRef<HTMLElement>(null)
   const trigger = useRef<HTMLButtonElement>(null)
@@ -55,11 +56,6 @@ function App() {
     const images = [...document.querySelectorAll<HTMLElement>('.gallery-card .work-image')]
     const update = () => {
       frame = 0
-      const height = hero.current?.offsetHeight || 1
-      const progress = Math.min(window.scrollY / height, 1)
-      hero.current?.style.setProperty('--parallax', `${reduced.matches ? 0 : progress * height * .22}px`)
-      hero.current?.style.setProperty('--copy-parallax', `${reduced.matches ? 0 : progress * height * -.18}px`)
-      hero.current?.style.setProperty('--copy-opacity', `${reduced.matches ? 1 : Math.max(0, 1 - progress * 1.5)}`)
       images.forEach(el => {
         const rect = el.getBoundingClientRect()
         const offset = reduced.matches ? 0 : Math.max(-35, Math.min(35, (innerHeight / 2 - rect.top - rect.height / 2) * .055))
@@ -73,6 +69,105 @@ function App() {
     reduced.addEventListener('change', update)
     return () => { observer.disconnect(); removeEventListener('scroll', scroll); removeEventListener('resize', scroll); reduced.removeEventListener('change', update); cancelAnimationFrame(frame) }
   }, [])
+
+  useEffect(() => {
+    const sections = [...document.querySelectorAll<HTMLElement>('.stack-section')]
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+    let frame = 0
+    const measure = () => {
+      const main = document.querySelector('.stacked-main')
+      let start = (main?.getBoundingClientRect().top || 0) + window.scrollY
+      sections.forEach((section, index) => {
+        const height = section.getBoundingClientRect().height
+        section.dataset.stackStart = `${start}`
+        start += height
+        // Tall content remains readable before its bottom edge pins to the viewport.
+        section.style.setProperty('--pin-top', `${Math.min(0, innerHeight - height)}px`)
+        section.style.setProperty('--layer', `${index + 1}`)
+      })
+      schedule()
+    }
+    const update = () => {
+      frame = 0
+      sections.forEach((section, index) => {
+        const next = sections[index + 1]
+        const cover = next ? Math.max(0, Math.min(1, 1 - next.getBoundingClientRect().top / innerHeight)) : 0
+        section.style.setProperty('--cover', `${reduced.matches ? 0 : cover}`)
+        section.inert = cover >= 1
+      })
+    }
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(update) }
+    const resizeObserver = new ResizeObserver(measure)
+    sections.forEach(section => resizeObserver.observe(section))
+    measure()
+    const syncHash = () => {
+      const target = sections.find(section => `#${section.id}` === window.location.hash)
+      if (target) window.scrollTo({ top: Number(target.dataset.stackStart), behavior: reduced.matches ? 'instant' : 'smooth' })
+    }
+    if (window.location.hash) syncHash()
+    addEventListener('hashchange', syncHash)
+    addEventListener('popstate', syncHash)
+    addEventListener('resize', measure)
+    addEventListener('scroll', schedule, { passive: true })
+    reduced.addEventListener('change', schedule)
+    return () => {
+      resizeObserver.disconnect()
+      sections.forEach(section => { section.inert = false })
+      removeEventListener('hashchange', syncHash)
+      removeEventListener('popstate', syncHash)
+      removeEventListener('resize', measure)
+      removeEventListener('scroll', schedule)
+      reduced.removeEventListener('change', schedule)
+      cancelAnimationFrame(frame)
+    }
+  }, [])
+
+  useEffect(() => {
+    const wrapper = navMotion.current
+    const header = navigationRef.current
+    if (!wrapper || !header) return
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+    let previousY = Math.max(0, window.scrollY)
+    let current = parseFloat(wrapper.style.getPropertyValue('--nav-shift')) || 0
+    let target = menu || preview ? 0 : current
+    let limit = 100, frame = 0, lastTime = 0
+    const measure = () => { limit = header.offsetHeight + parseFloat(getComputedStyle(header).top) + 16 }
+    const animate = (time: number) => {
+      const dt = Math.min(time - (lastTime || time - 16), 64)
+      lastTime = time
+      const easing = 1 - Math.exp(-dt / (target > current ? 85 : 105))
+      current = reduced.matches ? target : current + (target - current) * easing
+      const settled = Math.abs(target - current) < .1
+      if (settled) current = target
+      wrapper.style.setProperty('--nav-shift', `${current.toFixed(2)}px`)
+      frame = settled ? 0 : requestAnimationFrame(animate)
+      if (settled) lastTime = 0
+    }
+    const start = () => { if (!frame) frame = requestAnimationFrame(animate) }
+    const show = () => { target = 0; start() }
+    const scroll = () => {
+      const y = Math.max(0, Math.min(window.scrollY, document.documentElement.scrollHeight - innerHeight))
+      const delta = y - previousY
+      previousY = y
+      if (menu || preview || y < 8) { show(); return }
+      if (delta < -.35) show()
+      else if (delta > .35) { target = Math.max(-limit, Math.min(0, target - delta * 1.15)); start() }
+    }
+    const resizeObserver = new ResizeObserver(measure)
+    resizeObserver.observe(header)
+    measure()
+    if (menu || preview) show()
+    wrapper.addEventListener('focusin', show)
+    addEventListener('scroll', scroll, { passive: true })
+    addEventListener('resize', measure)
+    return () => {
+      resizeObserver.disconnect()
+      wrapper.removeEventListener('focusin', show)
+      removeEventListener('scroll', scroll)
+      removeEventListener('resize', measure)
+      cancelAnimationFrame(frame)
+    }
+  }, [menu, preview])
 
   useEffect(() => {
     const element = hero.current
@@ -148,7 +243,16 @@ function App() {
     return () => { document.body.style.overflow = '' }
   }, [preview])
 
-  const closeMenu = () => { setMenu(false); trigger.current?.focus() }
+  const closeMenu = () => { setMenu(false); trigger.current?.focus({ preventScroll: true }) }
+  const navigateSection = (event: React.MouseEvent<HTMLAnchorElement>, id: string) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    const section = document.getElementById(id)
+    if (!section) return
+    event.preventDefault()
+    if (menu) closeMenu()
+    if (window.location.hash !== `#${id}`) window.history.pushState(null, '', `#${id}`)
+    window.scrollTo({ top: Number(section.dataset.stackStart || 0), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
+  }
   const reloadHome = () => {
     window.history.replaceState(null, '', window.location.pathname + window.location.search)
     document.documentElement.style.scrollBehavior = 'auto'
@@ -156,50 +260,52 @@ function App() {
     window.location.reload()
   }
   return <div className={`site ${dark ? 'dark-theme' : ''}`}>
-    <a className="skip-link" href="#about">본문 바로가기</a>
+    <a className="skip-link" href="#about" onClick={event => navigateSection(event, 'about')}>본문 바로가기</a>
     <button className="site-logo" onClick={reloadHome} aria-label="홈페이지 새로고침" title="홈페이지 새로고침">JIN</button>
+    <div ref={navMotion} className="navigation-motion">
     <header ref={navigationRef} className={`navigation ${menu ? 'menu-open' : ''}`}>
       <div className="navigation-bar">
-      <button className="nav-icon theme-toggle" onClick={() => setDark(!dark)} aria-label={dark ? '밝은 테마로 전환' : '어두운 테마로 전환'} aria-pressed={dark}>{dark ? <img className="moon-icon" src={`${import.meta.env.BASE_URL}assets/icons/moon.svg`} width="64" height="56" alt="" aria-hidden="true" /> : <span aria-hidden="true">☼</span>}</button>
-      <a className="nav-brand" href="#home" aria-label="Wooseok Jin, 처음으로">PORTFOLIO</a>
+      <button className="nav-icon theme-toggle" onClick={() => setDark(!dark)} aria-label={dark ? '밝은 테마로 전환' : '어두운 테마로 전환'} aria-pressed={dark}><span className="theme-glyph" aria-hidden="true">{dark ? <img className="moon-icon" src={`${import.meta.env.BASE_URL}assets/icons/moon-balanced.svg`} width="28" height="28" alt="" /> : <span className="sun-glyph">☼</span>}</span></button>
+      <a className="nav-brand" href="#home" onClick={event => navigateSection(event, 'home')} aria-label="Wooseok Jin, 처음으로">PORTFOLIO</a>
       <button ref={trigger} className="nav-icon menu-toggle" onClick={() => setMenu(!menu)} aria-label={menu ? '메뉴 닫기' : '메뉴 열기'} aria-controls="navigation-panel" aria-expanded={menu}><span /><span /><span /></button>
       </div>
       <div id="navigation-panel" ref={menuPanel} className="navigation-panel" inert={!menu} aria-hidden={!menu}>
-        <p>NAVIGATION</p><nav aria-label="주 메뉴">{navigation.map(([id, title]) => <a key={id} href={`#${id}`} onClick={closeMenu}><RollingText text={title.toUpperCase()} /></a>)}</nav>
+        <p>NAVIGATION</p><nav aria-label="주 메뉴">{navigation.map(([id, title]) => <a key={id} href={`#${id}`} onClick={event => navigateSection(event, id)}><RollingText text={title.toUpperCase()} /></a>)}</nav>
         <p className="menu-signature">WOOSEOK JIN.<br /><small>BETWEEN ART &amp; LOGIC</small></p>
       </div>
     </header>
-    <main>
-      <section id="home" ref={hero} className="hero" aria-labelledby="hero-title" data-figma-node="7361:258">
-        <p className="hero-side-name hero-wooseok">WOOSEOK</p>
-        <p className="hero-side-name hero-jin">JIN</p>
+    </div>
+    <main className="stacked-main">
+      <section id="home" ref={hero} className="hero stack-section" aria-labelledby="hero-title" data-figma-node="7361:258">
+        <p className="hero-side-name hero-wooseok"><span className="hero-name-pointer">WOOSEOK</span></p>
+        <p className="hero-side-name hero-jin"><span className="hero-name-pointer">JIN</span></p>
         <img className="hero-portrait" src={asset('hero-figma-v3')} alt="빨간 니트를 입고 고개를 돌린 여성의 패션 포트레이트" width="868" height="1024" fetchPriority="high" />
         <div className="hero-copy"><h1 id="hero-title"><AnimatedText text="BETWEEN" /><br /><AnimatedText text="ART & LOGIC" /></h1><p className="hero-tagline reveal">Translating brand philosophy into visual language.</p></div>
         <div className="hero-meta hero-meta-left"><p>01 / PORTFOLIO<br /><br />2026</p></div>
         <div className="hero-meta hero-meta-right"><p>PRODUCT · BX DESIGN</p></div>
       </section>
-      <section id="about" className="section about" aria-labelledby="about-title" data-figma-node="7387:295">
+      <section id="about" className="section about stack-section" aria-labelledby="about-title" data-figma-node="7387:295">
         <SectionHeader number="02" label="PROFILE" aside="BX DESIGNER / WOOSEOK JIN" />
         <h2 id="about-title"><AnimatedText text="About" /></h2>
         <p className="about-copy">브랜드가 가진 아이디어, 철학과 사용자의 경험 사이에서,<br className="desktop-break" /> 감각과 논리를 연결하여 오래 지속되는 브랜드를 제작하며, 사람과 브랜드 사이에 연결을 구성하는 데 중점을 둡니다.</p>
       </section>
-      <section id="projects" className="section projects" aria-labelledby="projects-title" data-figma-node="7355:275">
+      <section id="projects" className="section projects stack-section" aria-labelledby="projects-title" data-figma-node="7355:275">
         <SectionHeader number="03" label="SELECTED PROJECTS" aside="BRAND THINKING · EXPERIENCE · VISUAL LANGUAGE" />
         <h2 id="projects-title"><AnimatedText text="Selected Projects" /></h2>
         <p className="section-description reveal">브랜드의 본질을 발견하고, 경험과 비주얼로 확장한 작업을 담았습니다.</p>
         <div className="project-grid">{projects.map(item => <WorkCard key={item.image} item={item} variant="project" onOpen={setPreview} />)}</div>
       </section>
-      <section id="gallery" className="section gallery" aria-labelledby="gallery-title" data-figma-node="7355:289">
+      <section id="gallery" className="section gallery stack-section" aria-labelledby="gallery-title" data-figma-node="7355:289">
         <SectionHeader number="04" label="IMAGE GALLERY" aside="A VISUAL EXPLORATION" />
         <h2 id="gallery-title"><AnimatedText text="Image Gallery" /></h2>
         <p className="section-description reveal">브랜드의 분위기와 감각을 이미지, 오브젝트, 빛과 움직임으로 탐구합니다.</p>
         <div className="gallery-grid">{[gallery.slice(0, 2), gallery.slice(2)].map((column, index) => <div key={index} className={`gallery-column ${index ? 'offset' : ''}`}>{column.map(item => <WorkCard key={item.image} item={item} variant="gallery" onOpen={setPreview} />)}</div>)}</div>
       </section>
-      <section id="contact" className="section cta" aria-labelledby="cta-title" data-figma-node="7355:328">
+      <section id="contact" className="section cta stack-section" aria-labelledby="cta-title" data-figma-node="7355:328">
         <SectionHeader number="05" label="NEXT CHAPTER" aside="WOOSEOK JIN." />
-        <div className="cta-content"><p className="cta-kicker">From thought to experience.</p><h2 id="cta-title"><AnimatedText text="LET’S SHAPE" /><br /><AnimatedText text="WHAT COMES NEXT." /></h2><p className="cta-description">브랜드의 철학을 경험으로 이어갑니다.</p><a className="cta-button" href="#projects"><RollingText text="작업 둘러보기" /> <span className="cta-arrow" aria-hidden="true">↗</span></a></div>
+        <div className="cta-content"><p className="cta-kicker">From thought to experience.</p><h2 id="cta-title"><AnimatedText text="LET’S SHAPE" /><br /><AnimatedText text="WHAT COMES NEXT." /></h2><p className="cta-description">브랜드의 철학을 경험으로 이어갑니다.</p><a className="cta-button" href="#projects" onClick={event => navigateSection(event, 'projects')}><RollingText text="작업 둘러보기" /> <span className="cta-arrow" aria-hidden="true">↗</span></a></div>
         <div className="contact-film" aria-hidden="true"><div className="film-track">{[0,1].map(copy => <div className="film-set" key={copy}>{[...projects, gallery[0], gallery[3]].map(item => <img key={item.image} src={asset(item.image)} alt="" loading="lazy" />)}</div>)}</div></div>
-        <footer><p>© 2026 WOOSEOK JIN.</p><p>BETWEEN ART &amp; LOGIC</p><a href="#home">BACK TO TOP ↑</a></footer>
+        <footer><p>© 2026 WOOSEOK JIN.</p><p>BETWEEN ART &amp; LOGIC</p><a href="#home" onClick={event => navigateSection(event, 'home')}>BACK TO TOP ↑</a></footer>
       </section>
     </main>
     <dialog ref={lightbox} className="lightbox" aria-labelledby="lightbox-title" onCancel={() => setPreview(null)} onClose={() => setPreview(null)} onClick={e => { if (e.target === e.currentTarget) setPreview(null) }}>
