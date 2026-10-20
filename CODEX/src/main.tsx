@@ -75,6 +75,58 @@ function App() {
   }, [])
 
   useEffect(() => {
+    const element = hero.current
+    if (!element) return
+    const motion = matchMedia('(prefers-reduced-motion: reduce)')
+    const pointer = matchMedia('(hover: hover) and (pointer: fine)')
+    let targetX = 0, targetY = 0, currentX = 0, currentY = 0
+    let frame = 0, lastTime = 0
+    const animate = (time: number) => {
+      const blend = 1 - Math.exp(-Math.min(time - (lastTime || time - 16), 64) / 130)
+      lastTime = time
+      currentX += (targetX - currentX) * blend
+      currentY += (targetY - currentY) * blend
+      const settled = Math.abs(targetX - currentX) + Math.abs(targetY - currentY) < .02
+      if (settled) { currentX = targetX; currentY = targetY }
+      element.style.setProperty('--pointer-x', `${currentX.toFixed(3)}px`)
+      element.style.setProperty('--pointer-y', `${currentY.toFixed(3)}px`)
+      frame = settled ? 0 : requestAnimationFrame(animate)
+      if (settled) lastTime = 0
+    }
+    const start = () => { if (!frame) frame = requestAnimationFrame(animate) }
+    const move = (event: PointerEvent) => {
+      if (motion.matches || !pointer.matches || event.pointerType !== 'mouse') return
+      const rect = element.getBoundingClientRect()
+      targetX = (Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width)) * 2 - 1) * 14
+      targetY = (Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height)) * 2 - 1) * 10
+      start()
+    }
+    const leave = () => { targetX = 0; targetY = 0; start() }
+    const reset = () => {
+      cancelAnimationFrame(frame)
+      frame = 0; lastTime = 0
+      targetX = targetY = currentX = currentY = 0
+      element.style.setProperty('--pointer-x', '0px')
+      element.style.setProperty('--pointer-y', '0px')
+    }
+    element.addEventListener('pointermove', move, { passive: true })
+    element.addEventListener('pointerleave', leave)
+    window.addEventListener('blur', leave)
+    window.addEventListener('resize', reset)
+    motion.addEventListener('change', reset)
+    pointer.addEventListener('change', reset)
+    return () => {
+      reset()
+      element.removeEventListener('pointermove', move)
+      element.removeEventListener('pointerleave', leave)
+      window.removeEventListener('blur', leave)
+      window.removeEventListener('resize', reset)
+      motion.removeEventListener('change', reset)
+      pointer.removeEventListener('change', reset)
+    }
+  }, [])
+
+  useEffect(() => {
     if (!menu) return
     menuPanel.current?.querySelector<HTMLAnchorElement>('a')?.focus({ preventScroll: true })
     const keydown = (event: KeyboardEvent) => {

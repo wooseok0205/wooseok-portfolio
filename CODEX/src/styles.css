@@ -60,3 +60,9 @@ a:hover .rolling-text>span,a:focus-visible .rolling-text>span,.work-card:hover .
 /* CTA label only: truncate fractional pixels, then reduce by 4px. */
 .cta-button .rolling-text{font-size:calc(round(down,1.25vw,1px) - 4px)}
 @media(max-width:767px){.cta-button .rolling-text{font-size:18px}}
+
+/* Arrival and subtle cursor-follow movement compose with scroll parallax. */
+.navigation{animation:navigation-arrive .9s cubic-bezier(.22,1,.36,1) .08s both}
+@keyframes navigation-arrive{from{opacity:0;transform:translate(-50%,-26px);filter:blur(6px)}to{opacity:1;transform:translate(-50%,0);filter:blur(0)}}
+@media(hover:hover) and (pointer:fine){.hero-portrait{transform:translate3d(calc(-50% + var(--pointer-x,0px)),calc(var(--parallax,0px) + var(--pointer-y,0px)),0) scale(1.035)}}
+@media(prefers-reduced-motion:reduce){.navigation{animation:none;opacity:1;filter:none;transform:translateX(-50%)}.hero-portrait{transform:translateX(-50%)!important}}
