@@ -164,7 +164,7 @@ function App() {
     </header>
     <main>
       <section id="home" ref={hero} className="hero" aria-labelledby="hero-title" data-figma-node="7361:258">
-        <img className="hero-portrait" src={asset('hero')} alt="빨간 니트를 입고 고개를 돌린 여성의 패션 포트레이트" width="868" height="1024" fetchPriority="high" />
+        <img className="hero-portrait" src={asset('hero-figma-v3')} alt="빨간 니트를 입고 고개를 돌린 여성의 패션 포트레이트" width="868" height="1024" fetchPriority="high" />
         <div className="hero-copy"><p className="hero-name reveal">WOOSEOK JIN.</p><h1 id="hero-title"><AnimatedText text="BETWEEN" /><br /><AnimatedText text="ART & LOGIC" /></h1><p className="hero-tagline reveal">Translating brand philosophy into visual language.</p></div>
       </section>
       <section id="about" className="section about" aria-labelledby="about-title" data-figma-node="7387:295">
