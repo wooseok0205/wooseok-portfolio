@@ -91,3 +91,41 @@ a:hover .rolling-text>span,a:focus-visible .rolling-text>span,.work-card:hover .
   .hero-name{font-size:22px}
   .hero-tagline{font-size:18px;line-height:1.45}
 }
+
+
+/* WEB 01 / Hero and WEB 02 / About — Figma update, October 21. */
+@font-face{font-family:'Plaster';src:url('/fonts/plaster.ttf') format('truetype');font-weight:400;font-display:swap}
+.hero{background-image:linear-gradient(147.02103475192678deg,rgba(26,46,62,.38) 21.521%,rgba(165,169,171,.331) 99.967%,rgba(255,255,255,.304) 143.93%),linear-gradient(90deg,#5281a6,#5281a6)}
+.site-logo{position:absolute;left:4.166667vw;top:2.864583vw;width:6.71875vw;height:3.125vw;z-index:25;display:flex;align-items:center;padding:0;border:0;background:transparent;color:#000;font:400 3.541667vw/1.6 'Plaster',sans-serif;letter-spacing:-1.416667vw;text-align:left}
+.dark-theme .site-logo{color:#fff}
+.hero-side-name{position:absolute;z-index:0;color:#fff;font:400 12.5vw/1.05 'Instrument Serif',serif;letter-spacing:-1.5vw;white-space:nowrap;pointer-events:none;animation-duration:1.5s;animation-timing-function:cubic-bezier(.22,1,.36,1);animation-delay:.25s;animation-fill-mode:both}
+.hero-wooseok{left:11.875%;top:15.903976%;animation-name:hero-wooseok-arrive}
+.hero-jin{left:64.947917%;top:27.231808%;animation-name:hero-jin-arrive}
+@keyframes hero-wooseok-arrive{from{opacity:0;transform:translateX(-8vw);filter:blur(5px)}to{opacity:1;transform:translateX(0);filter:blur(0)}}
+@keyframes hero-jin-arrive{from{opacity:0;transform:translateX(8vw);filter:blur(5px)}to{opacity:1;transform:translateX(0);filter:blur(0)}}
+.hero-portrait{z-index:1}.hero-copy{z-index:2}
+.hero-meta{position:absolute;z-index:2;top:81.32033%;border-top:1px solid #fff;color:#fff;padding-top:1.041667vw;font-size:1.041667vw;line-height:.91;letter-spacing:-.010417vw}
+.hero-meta-left{left:4.427083%;width:7.5%}.hero-meta-right{left:85%;width:10.520833%}
+.menu-toggle{background:#000!important}.menu-toggle:hover{background:#000!important}.menu-open .menu-toggle,.menu-open .menu-toggle:hover{background:#d63b30!important}
+.theme-toggle,.theme-toggle:hover{background:#000;overflow:hidden;position:relative}
+.moon-icon{display:block;width:64px;height:56px;max-width:none;flex-shrink:0}
+@media(min-width:768px){
+  .hero-portrait{left:50.104167%;top:15.903976%;width:50.729167%;height:84.096024%}
+  .hero-copy{top:59.63991%;gap:1.041667vw}
+  .hero h1{font-size:10.416667vw;letter-spacing:.104167vw;line-height:1.05}
+  .hero-tagline{letter-spacing:.083333vw}
+  .about{height:37.5vw;min-height:37.5vw}
+}
+@media(max-width:767px){
+  .site-logo{left:22px;top:22px;width:55px;height:40px;font-size:38px;letter-spacing:-15.2px}
+  .navigation{top:18px;left:auto;right:16px;transform:none;width:min(260px,calc(100% - 100px));animation-name:navigation-arrive-mobile}
+  .navigation-bar{gap:5px;padding:4px}.nav-brand{font-size:23px}.nav-icon,.nav-icon:last-child{width:42px;height:44px;font-size:30px}
+  .menu-toggle span{width:24px}.navigation-panel nav a{font-size:25px}
+  @keyframes navigation-arrive-mobile{from{opacity:0;transform:translateY(-26px);filter:blur(6px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+  .hero-side-name{font-size:18vw;letter-spacing:-2.16vw}.hero-wooseok{left:6%;top:24%}.hero-jin{left:72%;top:34%}
+  .hero-copy{bottom:4%;gap:12px}
+  .hero-meta{top:58%;font-size:8px;padding-top:9px;line-height:1.1}.hero-meta-left{left:5%;width:65px}.hero-meta-right{left:auto;right:5%;width:90px}
+  .about{height:auto;min-height:360px}
+}
+@media(prefers-reduced-motion:reduce){.hero-side-name{animation:none;opacity:1;transform:none;filter:none}}
+@media(max-width:767px) and (prefers-reduced-motion:reduce){.navigation{transform:none}}

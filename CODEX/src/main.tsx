@@ -149,11 +149,18 @@ function App() {
   }, [preview])
 
   const closeMenu = () => { setMenu(false); trigger.current?.focus() }
+  const reloadHome = () => {
+    window.history.replaceState(null, '', window.location.pathname + window.location.search)
+    document.documentElement.style.scrollBehavior = 'auto'
+    window.scrollTo(0, 0)
+    window.location.reload()
+  }
   return <div className={`site ${dark ? 'dark-theme' : ''}`}>
     <a className="skip-link" href="#about">본문 바로가기</a>
+    <button className="site-logo" onClick={reloadHome} aria-label="홈페이지 새로고침" title="홈페이지 새로고침">JIN</button>
     <header ref={navigationRef} className={`navigation ${menu ? 'menu-open' : ''}`}>
       <div className="navigation-bar">
-      <button className="nav-icon theme-toggle" onClick={() => setDark(!dark)} aria-label={dark ? '밝은 테마로 전환' : '어두운 테마로 전환'} aria-pressed={dark}>☼</button>
+      <button className="nav-icon theme-toggle" onClick={() => setDark(!dark)} aria-label={dark ? '밝은 테마로 전환' : '어두운 테마로 전환'} aria-pressed={dark}>{dark ? <img className="moon-icon" src={`${import.meta.env.BASE_URL}assets/icons/moon.svg`} width="64" height="56" alt="" aria-hidden="true" /> : <span aria-hidden="true">☼</span>}</button>
       <a className="nav-brand" href="#home" aria-label="Wooseok Jin, 처음으로">PORTFOLIO</a>
       <button ref={trigger} className="nav-icon menu-toggle" onClick={() => setMenu(!menu)} aria-label={menu ? '메뉴 닫기' : '메뉴 열기'} aria-controls="navigation-panel" aria-expanded={menu}><span /><span /><span /></button>
       </div>
@@ -164,11 +171,15 @@ function App() {
     </header>
     <main>
       <section id="home" ref={hero} className="hero" aria-labelledby="hero-title" data-figma-node="7361:258">
+        <p className="hero-side-name hero-wooseok">WOOSEOK</p>
+        <p className="hero-side-name hero-jin">JIN</p>
         <img className="hero-portrait" src={asset('hero-figma-v3')} alt="빨간 니트를 입고 고개를 돌린 여성의 패션 포트레이트" width="868" height="1024" fetchPriority="high" />
-        <div className="hero-copy"><p className="hero-name reveal">WOOSEOK JIN.</p><h1 id="hero-title"><AnimatedText text="BETWEEN" /><br /><AnimatedText text="ART & LOGIC" /></h1><p className="hero-tagline reveal">Translating brand philosophy into visual language.</p></div>
+        <div className="hero-copy"><h1 id="hero-title"><AnimatedText text="BETWEEN" /><br /><AnimatedText text="ART & LOGIC" /></h1><p className="hero-tagline reveal">Translating brand philosophy into visual language.</p></div>
+        <div className="hero-meta hero-meta-left"><p>01 / PORTFOLIO<br /><br />2026</p></div>
+        <div className="hero-meta hero-meta-right"><p>PRODUCT · BX DESIGN</p></div>
       </section>
       <section id="about" className="section about" aria-labelledby="about-title" data-figma-node="7387:295">
-        <SectionHeader number="02" label="PROFILE" aside="BX DESIGNER" />
+        <SectionHeader number="02" label="PROFILE" aside="BX DESIGNER / WOOSEOK JIN" />
         <h2 id="about-title"><AnimatedText text="About" /></h2>
         <p className="about-copy">브랜드가 가진 아이디어, 철학과 사용자의 경험 사이에서,<br className="desktop-break" /> 감각과 논리를 연결하여 오래 지속되는 브랜드를 제작하며, 사람과 브랜드 사이에 연결을 구성하는 데 중점을 둡니다.</p>
       </section>
