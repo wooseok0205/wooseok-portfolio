@@ -1,0 +1,14 @@
+WEB01–WEB05 통합 포트폴리오
+
+미리보기: http://127.0.0.1:5180/
+웹사이트가 열리지 않으면 '홈페이지 실행.command'를 더블클릭하세요.
+터미널에 표시되는 주소를 브라우저에서 여세요. 서버 창을 닫으면 미리보기도 종료됩니다.
+
+CODEX/src/main.tsx: 섹션과 문구, 이미지별 대체 텍스트
+CODEX/src/styles.css: 화면 배치와 반응형 스타일
+CODEX/public/assets/web-frames: 피그마에서 가져온 실제 이미지 8개
+CODEX/dist: 배포 가능한 빌드 파일
+CODEX/backups/before-web01-05: 수정 전 소스
+
+구성: Hero → About → Selected Projects → Image Gallery → CTA
+상단 메뉴 이동, 이미지 확대, 다크 테마, 히어로 스크롤 패럴랙스 지원.
