@@ -154,22 +154,19 @@ a:hover .rolling-text>span,a:focus-visible .rolling-text>span,.work-card:hover .
 }
 @media(prefers-reduced-motion:reduce){.stacked-main>.stack-section::after{opacity:0}.navigation-motion>.navigation{will-change:auto}}
 
-/* Restrained pointer echo and reversible sun/moon transition. */
-.cursor-trail{position:fixed;inset:0;z-index:100;pointer-events:none;overflow:hidden;mix-blend-mode:difference}
-.cursor-trail>span{position:absolute;left:0;top:0;width:5px;height:5px;border-radius:50%;background:#fff;opacity:0;will-change:transform,opacity}
-.cursor-trail>span:nth-child(n+3){width:4px;height:4px}
-.cursor-trail>span:nth-child(n+5){width:3px;height:3px}
+/* Reversible sun/moon transition. */
 .theme-glyph{position:relative}
 .theme-state{position:absolute;inset:0;display:grid;place-items:center;transform-origin:center;transition:transform 480ms cubic-bezier(.22,1,.36,1),opacity 280ms ease}
 .theme-sun{opacity:1;transform:rotate(0deg) scale(1)}
 .theme-moon{opacity:0;transform:rotate(-75deg) scale(.35)}
 .is-dark .theme-sun{opacity:0;transform:rotate(90deg) scale(.35)}
 .is-dark .theme-moon{opacity:1;transform:rotate(0deg) scale(1)}
-@media(max-width:767px),(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){.cursor-trail{display:none}}
 
-/* The photo stays fixed; only its GPU texture coordinates receive local ripples. */
+/* Shared ripple surfaces retain the original three-layer order. */
 .hero-portrait{transform:translateX(-50%)!important;will-change:auto}
-.hero-ripple{position:absolute;z-index:1;pointer-events:none;opacity:0}
+.hero-ripple{position:absolute;pointer-events:none;opacity:0;z-index:1}
+.hero-ripple[data-ripple-layer="wooseok"]{z-index:0}
+.hero-ripple[data-ripple-layer="jin"]{z-index:2}
 .hero-ripple.ripple-active{opacity:1}
-.hero-portrait.ripple-active{opacity:0}
-@media(max-width:767px),(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){.hero-ripple{display:none}.hero-portrait.ripple-active{opacity:1}}
+.hero-portrait.ripple-active,.hero-side-name.ripple-active{opacity:0!important}
+@media(max-width:767px),(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){.hero-ripple{display:none}.hero-portrait.ripple-active,.hero-side-name.ripple-active{opacity:1!important}}
