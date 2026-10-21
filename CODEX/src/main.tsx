@@ -171,7 +171,8 @@ function App() {
 
   useEffect(() => {
     const element = hero.current
-    if (!element) return
+    const portrait = element?.querySelector<HTMLImageElement>('.hero-portrait')
+    if (!element || !portrait) return
     const motion = matchMedia('(prefers-reduced-motion: reduce)')
     const pointer = matchMedia('(hover: hover) and (pointer: fine)')
     let targetX = 0, targetY = 0, currentX = 0, currentY = 0
@@ -183,8 +184,8 @@ function App() {
       currentY += (targetY - currentY) * blend
       const settled = Math.abs(targetX - currentX) + Math.abs(targetY - currentY) < .02
       if (settled) { currentX = targetX; currentY = targetY }
-      element.style.setProperty('--pointer-x', `${currentX.toFixed(3)}px`)
-      element.style.setProperty('--pointer-y', `${currentY.toFixed(3)}px`)
+      portrait.style.setProperty('--pointer-x', `${currentX.toFixed(3)}px`)
+      portrait.style.setProperty('--pointer-y', `${currentY.toFixed(3)}px`)
       frame = settled ? 0 : requestAnimationFrame(animate)
       if (settled) lastTime = 0
     }
@@ -201,8 +202,8 @@ function App() {
       cancelAnimationFrame(frame)
       frame = 0; lastTime = 0
       targetX = targetY = currentX = currentY = 0
-      element.style.setProperty('--pointer-x', '0px')
-      element.style.setProperty('--pointer-y', '0px')
+      portrait.style.setProperty('--pointer-x', '0px')
+      portrait.style.setProperty('--pointer-y', '0px')
     }
     element.addEventListener('pointermove', move, { passive: true })
     element.addEventListener('pointerleave', leave)
@@ -261,7 +262,7 @@ function App() {
   }
   return <div className={`site ${dark ? 'dark-theme' : ''}`}>
     <a className="skip-link" href="#about" onClick={event => navigateSection(event, 'about')}>본문 바로가기</a>
-    <button className="site-logo" onClick={reloadHome} aria-label="홈페이지 새로고침" title="홈페이지 새로고침">JIN</button>
+    <button className="site-logo" onClick={reloadHome} aria-label="홈페이지 새로고침" title="홈페이지 새로고침"><svg viewBox="105 -1361 2052.6 1361" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid meet"><path fill="currentColor" transform="translate(0 0) scale(1 -1)" d="M876 1361H1429V437Q1429 216 1328 112Q1217 0 966 0H876ZM105 467H710V0H645Q358 0 232 92Q105 183 105 395Z" /><path fill="currentColor" transform="translate(714.8 0) scale(1 -1)" d="M159 1361H697V0H159Z" /><path fill="currentColor" transform="translate(751.5999999999999 0) scale(1 -1)" d="M853 1361H943Q1311 1361 1382 1112Q1406 1030 1406 924V0H853ZM127 1361H665V0H127Z" /></svg></button>
     <div ref={navMotion} className="navigation-motion">
     <header ref={navigationRef} className={`navigation ${menu ? 'menu-open' : ''}`}>
       <div className="navigation-bar">
@@ -277,8 +278,8 @@ function App() {
     </div>
     <main className="stacked-main">
       <section id="home" ref={hero} className="hero stack-section" aria-labelledby="hero-title" data-figma-node="7361:258">
-        <p className="hero-side-name hero-wooseok"><span className="hero-name-pointer">WOOSEOK</span></p>
-        <p className="hero-side-name hero-jin"><span className="hero-name-pointer">JIN</span></p>
+        <p className="hero-side-name hero-wooseok">WOOSEOK</p>
+        <p className="hero-side-name hero-jin">JIN</p>
         <img className="hero-portrait" src={asset('hero-figma-v3')} alt="빨간 니트를 입고 고개를 돌린 여성의 패션 포트레이트" width="868" height="1024" fetchPriority="high" />
         <div className="hero-copy"><h1 id="hero-title"><AnimatedText text="BETWEEN" /><br /><AnimatedText text="ART & LOGIC" /></h1><p className="hero-tagline reveal">Translating brand philosophy into visual language.</p></div>
         <div className="hero-meta hero-meta-left"><p>01 / PORTFOLIO<br /><br />2026</p></div>
