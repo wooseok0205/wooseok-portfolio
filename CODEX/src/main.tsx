@@ -35,6 +35,66 @@ function WorkCard({ item, variant, onOpen }: { item: Work; variant: 'project' | 
     <div className="work-caption"><h3><RollingText text={item.title} /></h3><span>{item.label}</span></div>
   </button>
 }
+// A short, low-opacity echo; the native cursor remains visible.
+function CursorTrail() {
+  const trail = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const root = trail.current
+    if (!root) return
+    const eligible = matchMedia('(min-width: 768px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)')
+    const dots = [...root.querySelectorAll<HTMLElement>('span')]
+    const points = dots.map(() => ({ x: 0, y: 0 }))
+    let x = 0, y = 0, frame = 0, previous = 0, lastMove = 0, active = false
+    const clear = () => {
+      cancelAnimationFrame(frame)
+      frame = 0; previous = 0; active = false
+      dots.forEach(dot => { dot.style.opacity = '0' })
+    }
+    const draw = (time: number) => {
+      const dt = Math.min(time - (previous || time - 16), 48)
+      previous = time
+      const fade = Math.max(0, 1 - Math.max(0, time - lastMove - 65) / 280)
+      points.forEach((point, i) => {
+        const target = i ? points[i - 1] : { x, y }
+        const blend = 1 - Math.exp(-dt / (i ? 45 : 24))
+        point.x += (target.x - point.x) * blend
+        point.y += (target.y - point.y) * blend
+        dots[i].style.transform = `translate3d(${point.x.toFixed(2)}px,${point.y.toFixed(2)}px,0) translate(-50%,-50%)`
+        dots[i].style.opacity = `${fade * (.18 - i * .026)}`
+      })
+      if (fade > 0) frame = requestAnimationFrame(draw)
+      else { frame = 0; previous = 0; active = false }
+    }
+    const move = (event: PointerEvent) => {
+      if (!eligible.matches || event.pointerType !== 'mouse') return
+      x = event.clientX; y = event.clientY
+      lastMove = performance.now()
+      if (!active) { points.forEach(point => { point.x = x; point.y = y }); active = true }
+      if (!frame) frame = requestAnimationFrame(draw)
+    }
+    const visibility = () => { if (document.hidden) clear() }
+    const configure = () => {
+      clear()
+      window.removeEventListener('pointermove', move)
+      if (eligible.matches) window.addEventListener('pointermove', move, { passive: true })
+    }
+    configure()
+    eligible.addEventListener('change', configure)
+    document.documentElement.addEventListener('pointerleave', clear)
+    document.addEventListener('visibilitychange', visibility)
+    window.addEventListener('blur', clear)
+    return () => {
+      clear()
+      eligible.removeEventListener('change', configure)
+      window.removeEventListener('pointermove', move)
+      document.documentElement.removeEventListener('pointerleave', clear)
+      document.removeEventListener('visibilitychange', visibility)
+      window.removeEventListener('blur', clear)
+    }
+  }, [])
+  return <div ref={trail} className="cursor-trail" aria-hidden="true">{Array.from({ length: 6 }, (_, i) => <span key={i} />)}</div>
+}
+
 function App() {
   const [dark, setDark] = useState(false)
   const [menu, setMenu] = useState(false)
@@ -223,6 +283,43 @@ function App() {
   }, [])
 
   useEffect(() => {
+    const element = hero.current
+    const portrait = element?.querySelector<HTMLImageElement>('.hero-portrait')
+    if (!element || !portrait) return
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+    let frame = 0, previous = 0, current = 0, target = 0
+    const animate = (time: number) => {
+      const dt = Math.min(time - (previous || time - 16), 64)
+      previous = time
+      current += (target - current) * (1 - Math.exp(-dt / 160))
+      const settled = Math.abs(target - current) < .02
+      if (settled) current = target
+      portrait.style.setProperty('--parallax', `${current.toFixed(3)}px`)
+      frame = settled ? 0 : requestAnimationFrame(animate)
+      if (settled) previous = 0
+    }
+    const update = () => {
+      const distance = Math.max(0, window.scrollY - Number(element.dataset.stackStart || 0))
+      target = reduced.matches ? 0 : Math.min(innerWidth < 768 ? 12 : 24, distance * .035)
+      if (reduced.matches) {
+        cancelAnimationFrame(frame); frame = 0; previous = 0; current = 0
+        portrait.style.setProperty('--parallax', '0px')
+      } else if (!frame) frame = requestAnimationFrame(animate)
+    }
+    update()
+    addEventListener('scroll', update, { passive: true })
+    addEventListener('resize', update)
+    reduced.addEventListener('change', update)
+    return () => {
+      cancelAnimationFrame(frame)
+      removeEventListener('scroll', update)
+      removeEventListener('resize', update)
+      reduced.removeEventListener('change', update)
+      portrait.style.removeProperty('--parallax')
+    }
+  }, [])
+
+  useEffect(() => {
     if (!menu) return
     menuPanel.current?.querySelector<HTMLAnchorElement>('a')?.focus({ preventScroll: true })
     const keydown = (event: KeyboardEvent) => {
@@ -261,12 +358,13 @@ function App() {
     window.location.reload()
   }
   return <div className={`site ${dark ? 'dark-theme' : ''}`}>
+    <CursorTrail />
     <a className="skip-link" href="#about" onClick={event => navigateSection(event, 'about')}>본문 바로가기</a>
     <button className="site-logo" onClick={reloadHome} aria-label="홈페이지 새로고침" title="홈페이지 새로고침"><svg viewBox="105 -1361 2052.6 1361" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid meet"><path fill="currentColor" transform="translate(0 0) scale(1 -1)" d="M876 1361H1429V437Q1429 216 1328 112Q1217 0 966 0H876ZM105 467H710V0H645Q358 0 232 92Q105 183 105 395Z" /><path fill="currentColor" transform="translate(714.8 0) scale(1 -1)" d="M159 1361H697V0H159Z" /><path fill="currentColor" transform="translate(751.5999999999999 0) scale(1 -1)" d="M853 1361H943Q1311 1361 1382 1112Q1406 1030 1406 924V0H853ZM127 1361H665V0H127Z" /></svg></button>
     <div ref={navMotion} className="navigation-motion">
     <header ref={navigationRef} className={`navigation ${menu ? 'menu-open' : ''}`}>
       <div className="navigation-bar">
-      <button className="nav-icon theme-toggle" onClick={() => setDark(!dark)} aria-label={dark ? '밝은 테마로 전환' : '어두운 테마로 전환'} aria-pressed={dark}><span className="theme-glyph" aria-hidden="true">{dark ? <img className="moon-icon" src={`${import.meta.env.BASE_URL}assets/icons/moon-balanced.svg`} width="28" height="28" alt="" /> : <span className="sun-glyph">☼</span>}</span></button>
+      <button className="nav-icon theme-toggle" onClick={() => setDark(value => !value)} aria-label={dark ? '밝은 테마로 전환' : '어두운 테마로 전환'} aria-pressed={dark}><span className={`theme-glyph ${dark ? 'is-dark' : ''}`} aria-hidden="true"><span className="theme-state theme-sun"><span className="sun-glyph">☼</span></span><span className="theme-state theme-moon"><img className="moon-icon" src={`${import.meta.env.BASE_URL}assets/icons/moon-balanced.svg`} width="28" height="28" alt="" /></span></span></button>
       <a className="nav-brand" href="#home" onClick={event => navigateSection(event, 'home')} aria-label="Wooseok Jin, 처음으로">PORTFOLIO</a>
       <button ref={trigger} className="nav-icon menu-toggle" onClick={() => setMenu(!menu)} aria-label={menu ? '메뉴 닫기' : '메뉴 열기'} aria-controls="navigation-panel" aria-expanded={menu}><span /><span /><span /></button>
       </div>
