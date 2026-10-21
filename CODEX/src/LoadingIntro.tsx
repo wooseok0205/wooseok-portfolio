@@ -29,6 +29,6 @@ export function LoadingIntro({ onComplete }: Props) {
     <div className="loading-intro-panels">
       {Array.from({ length: 6 }, (_, index) => <span key={index} data-intro-panel={index} style={{ '--panel': index } as React.CSSProperties} />)}
     </div>
-    <p className="loading-intro-label">BETWEEN ART &amp; LOGIC</p>
+    <p className="loading-intro-label">WOOSEOK JIN</p>
   </div>
 }
