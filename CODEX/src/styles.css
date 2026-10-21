@@ -64,7 +64,6 @@ a:hover .rolling-text>span,a:focus-visible .rolling-text>span,.work-card:hover .
 /* Arrival and subtle cursor-follow movement compose with scroll parallax. */
 .navigation{animation:navigation-arrive .9s cubic-bezier(.22,1,.36,1) .08s both}
 @keyframes navigation-arrive{from{opacity:0;transform:translate(-50%,-26px);filter:blur(6px)}to{opacity:1;transform:translate(-50%,0);filter:blur(0)}}
-@media(hover:hover) and (pointer:fine){.hero-portrait{transform:translate3d(calc(-50% + var(--pointer-x,0px)),calc(var(--parallax,0px) + var(--pointer-y,0px)),0) scale(1.035)}}
 @media(prefers-reduced-motion:reduce){.navigation{animation:none;opacity:1;filter:none;transform:translateX(-50%)}.hero-portrait{transform:translateX(-50%)!important}}
 
 /* Restore the supplied 1920 x 1333 hero composition. */
@@ -82,7 +81,6 @@ a:hover .rolling-text>span,a:focus-visible .rolling-text>span,.work-card:hover .
   .nav-icon,.nav-icon:last-child{width:max(36px,3.333333vw);height:max(40px,3.177083vw);font-size:max(24px,1.944444vw)}
   .menu-toggle span{width:max(25px,1.666667vw)}
 }
-@media(hover:hover) and (pointer:fine){.hero-portrait{transform:translate3d(calc(-50% + var(--pointer-x,0px)),calc(var(--parallax,0px) + var(--pointer-y,0px)),0)}}
 @media(max-width:767px){
   .hero{height:85svh;min-height:620px;max-height:980px}
   .hero-portrait{width:100%;height:auto;top:auto;bottom:0;object-fit:contain}
@@ -168,3 +166,10 @@ a:hover .rolling-text>span,a:focus-visible .rolling-text>span,.work-card:hover .
 .is-dark .theme-sun{opacity:0;transform:rotate(90deg) scale(.35)}
 .is-dark .theme-moon{opacity:1;transform:rotate(0deg) scale(1)}
 @media(max-width:767px),(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){.cursor-trail{display:none}}
+
+/* The photo stays fixed; only its GPU texture coordinates receive local ripples. */
+.hero-portrait{transform:translateX(-50%)!important;will-change:auto}
+.hero-ripple{position:absolute;z-index:1;pointer-events:none;opacity:0}
+.hero-ripple.ripple-active{opacity:1}
+.hero-portrait.ripple-active{opacity:0}
+@media(max-width:767px),(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){.hero-ripple{display:none}.hero-portrait.ripple-active{opacity:1}}

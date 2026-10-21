@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import './styles.css'
+import { PortraitRipple } from './PortraitRipple'
 
 const asset = (name: string) => `${import.meta.env.BASE_URL}assets/web-frames/${name}.png`
 const navigation = [['home', 'Home'], ['about', 'About'], ['projects', 'Selected Projects'], ['gallery', 'Image Gallery'], ['contact', 'Next Chapter']] as const
@@ -230,96 +231,6 @@ function App() {
   }, [menu, preview])
 
   useEffect(() => {
-    const element = hero.current
-    const portrait = element?.querySelector<HTMLImageElement>('.hero-portrait')
-    if (!element || !portrait) return
-    const motion = matchMedia('(prefers-reduced-motion: reduce)')
-    const pointer = matchMedia('(hover: hover) and (pointer: fine)')
-    let targetX = 0, targetY = 0, currentX = 0, currentY = 0
-    let frame = 0, lastTime = 0
-    const animate = (time: number) => {
-      const blend = 1 - Math.exp(-Math.min(time - (lastTime || time - 16), 64) / 130)
-      lastTime = time
-      currentX += (targetX - currentX) * blend
-      currentY += (targetY - currentY) * blend
-      const settled = Math.abs(targetX - currentX) + Math.abs(targetY - currentY) < .02
-      if (settled) { currentX = targetX; currentY = targetY }
-      portrait.style.setProperty('--pointer-x', `${currentX.toFixed(3)}px`)
-      portrait.style.setProperty('--pointer-y', `${currentY.toFixed(3)}px`)
-      frame = settled ? 0 : requestAnimationFrame(animate)
-      if (settled) lastTime = 0
-    }
-    const start = () => { if (!frame) frame = requestAnimationFrame(animate) }
-    const move = (event: PointerEvent) => {
-      if (motion.matches || !pointer.matches || event.pointerType !== 'mouse') return
-      const rect = element.getBoundingClientRect()
-      targetX = (Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width)) * 2 - 1) * 14
-      targetY = (Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height)) * 2 - 1) * 10
-      start()
-    }
-    const leave = () => { targetX = 0; targetY = 0; start() }
-    const reset = () => {
-      cancelAnimationFrame(frame)
-      frame = 0; lastTime = 0
-      targetX = targetY = currentX = currentY = 0
-      portrait.style.setProperty('--pointer-x', '0px')
-      portrait.style.setProperty('--pointer-y', '0px')
-    }
-    element.addEventListener('pointermove', move, { passive: true })
-    element.addEventListener('pointerleave', leave)
-    window.addEventListener('blur', leave)
-    window.addEventListener('resize', reset)
-    motion.addEventListener('change', reset)
-    pointer.addEventListener('change', reset)
-    return () => {
-      reset()
-      element.removeEventListener('pointermove', move)
-      element.removeEventListener('pointerleave', leave)
-      window.removeEventListener('blur', leave)
-      window.removeEventListener('resize', reset)
-      motion.removeEventListener('change', reset)
-      pointer.removeEventListener('change', reset)
-    }
-  }, [])
-
-  useEffect(() => {
-    const element = hero.current
-    const portrait = element?.querySelector<HTMLImageElement>('.hero-portrait')
-    if (!element || !portrait) return
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-    let frame = 0, previous = 0, current = 0, target = 0
-    const animate = (time: number) => {
-      const dt = Math.min(time - (previous || time - 16), 64)
-      previous = time
-      current += (target - current) * (1 - Math.exp(-dt / 160))
-      const settled = Math.abs(target - current) < .02
-      if (settled) current = target
-      portrait.style.setProperty('--parallax', `${current.toFixed(3)}px`)
-      frame = settled ? 0 : requestAnimationFrame(animate)
-      if (settled) previous = 0
-    }
-    const update = () => {
-      const distance = Math.max(0, window.scrollY - Number(element.dataset.stackStart || 0))
-      target = reduced.matches ? 0 : Math.min(innerWidth < 768 ? 12 : 24, distance * .035)
-      if (reduced.matches) {
-        cancelAnimationFrame(frame); frame = 0; previous = 0; current = 0
-        portrait.style.setProperty('--parallax', '0px')
-      } else if (!frame) frame = requestAnimationFrame(animate)
-    }
-    update()
-    addEventListener('scroll', update, { passive: true })
-    addEventListener('resize', update)
-    reduced.addEventListener('change', update)
-    return () => {
-      cancelAnimationFrame(frame)
-      removeEventListener('scroll', update)
-      removeEventListener('resize', update)
-      reduced.removeEventListener('change', update)
-      portrait.style.removeProperty('--parallax')
-    }
-  }, [])
-
-  useEffect(() => {
     if (!menu) return
     menuPanel.current?.querySelector<HTMLAnchorElement>('a')?.focus({ preventScroll: true })
     const keydown = (event: KeyboardEvent) => {
@@ -378,7 +289,7 @@ function App() {
       <section id="home" ref={hero} className="hero stack-section" aria-labelledby="hero-title" data-figma-node="7361:258">
         <p className="hero-side-name hero-wooseok">WOOSEOK</p>
         <p className="hero-side-name hero-jin">JIN</p>
-        <img className="hero-portrait" src={asset('hero-figma-v3')} alt="빨간 니트를 입고 고개를 돌린 여성의 패션 포트레이트" width="868" height="1024" fetchPriority="high" />
+        <PortraitRipple src={asset('hero-figma-v3')} />
         <div className="hero-copy"><h1 id="hero-title"><AnimatedText text="BETWEEN" /><br /><AnimatedText text="ART & LOGIC" /></h1><p className="hero-tagline reveal">Translating brand philosophy into visual language.</p></div>
         <div className="hero-meta hero-meta-left"><p>01 / PORTFOLIO<br /><br />2026</p></div>
         <div className="hero-meta hero-meta-right"><p>PRODUCT · BX DESIGN</p></div>
