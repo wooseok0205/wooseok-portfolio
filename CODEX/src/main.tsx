@@ -1,7 +1,8 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import './styles.css'
 import { PortraitRipple } from './PortraitRipple'
+import { LoadingIntro } from './LoadingIntro'
 
 const asset = (name: string) => `${import.meta.env.BASE_URL}assets/web-frames/${name}.png`
 const navigation = [['home', 'Home'], ['about', 'About'], ['projects', 'Selected Projects'], ['gallery', 'Image Gallery'], ['contact', 'Next Chapter']] as const
@@ -37,6 +38,8 @@ function WorkCard({ item, variant, onOpen }: { item: Work; variant: 'project' | 
   </button>
 }
 function App() {
+  const [intro, setIntro] = useState(true)
+  const finishIntro = useCallback(() => setIntro(false), [])
   const [dark, setDark] = useState(false)
   const [menu, setMenu] = useState(false)
   const [preview, setPreview] = useState<Work | null>(null)
@@ -195,6 +198,7 @@ function App() {
   const closeMenu = () => { setMenu(false); trigger.current?.focus({ preventScroll: true }) }
   const navigateSection = (event: React.MouseEvent<HTMLAnchorElement>, id: string) => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    finishIntro()
     const section = document.getElementById(id)
     if (!section) return
     event.preventDefault()
@@ -208,7 +212,8 @@ function App() {
     window.scrollTo(0, 0)
     window.location.reload()
   }
-  return <div className={`site ${dark ? 'dark-theme' : ''}`}>
+  return <div className={`site has-intro ${intro ? 'is-loading' : ''} ${dark ? 'dark-theme' : ''}`}>
+    {intro && <LoadingIntro onComplete={finishIntro} />}
     <a className="skip-link" href="#about" onClick={event => navigateSection(event, 'about')}>본문 바로가기</a>
     <button className="site-logo" onClick={reloadHome} aria-label="홈페이지 새로고침" title="홈페이지 새로고침"><svg viewBox="105 -1361 2052.6 1361" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid meet"><path fill="currentColor" transform="translate(0 0) scale(1 -1)" d="M876 1361H1429V437Q1429 216 1328 112Q1217 0 966 0H876ZM105 467H710V0H645Q358 0 232 92Q105 183 105 395Z" /><path fill="currentColor" transform="translate(714.8 0) scale(1 -1)" d="M159 1361H697V0H159Z" /><path fill="currentColor" transform="translate(751.5999999999999 0) scale(1 -1)" d="M853 1361H943Q1311 1361 1382 1112Q1406 1030 1406 924V0H853ZM127 1361H665V0H127Z" /></svg></button>
     <div ref={navMotion} className="navigation-motion">
@@ -224,7 +229,7 @@ function App() {
       </div>
     </header>
     </div>
-    <main className="stacked-main">
+    <main className="stacked-main" inert={intro} aria-busy={intro}>
       <section id="home" ref={hero} className="hero stack-section" aria-labelledby="hero-title" data-figma-node="7361:258">
         <PortraitRipple src={asset('hero-figma-v3')} />
         <div className="hero-copy"><h1 id="hero-title"><AnimatedText text="BETWEEN" /><br /><AnimatedText text="ART & LOGIC" /></h1><p className="hero-tagline reveal">Translating brand philosophy into visual language.</p></div>

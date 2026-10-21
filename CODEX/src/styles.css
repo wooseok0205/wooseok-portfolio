@@ -177,3 +177,17 @@ a:hover .rolling-text>span,a:focus-visible .rolling-text>span,.work-card:hover .
 .hero-parallax-layer[data-parallax-layer="jin"]{z-index:2}
 @media(min-width:768px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.hero-parallax-layer{will-change:transform}}
 @media(max-width:767px),(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){.hero-parallax-layer{transform:none;will-change:auto}}
+
+/* First-entry stepped reveal: the panels lift independently, never fading as a sheet. */
+.loading-intro{position:fixed;inset:0;z-index:28;isolation:isolate;touch-action:none;overscroll-behavior:none;pointer-events:auto}
+.loading-intro-panels{position:absolute;inset:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));overflow:hidden}
+.loading-intro-panels>span{display:block;height:100%;background:#000000;margin-right:-1px;transform:translate3d(0,0,0);will-change:transform;animation:intro-panel-lift 620ms cubic-bezier(.76,0,.24,1) calc(1000ms + var(--panel)*60ms) both}
+.loading-intro-panels>span:last-child{margin-right:0}
+.loading-intro-label{position:absolute;top:50%;left:50%;margin:0;color:#fff;white-space:nowrap;pointer-events:none;font:400 clamp(16px,1.6vw,25px)/1.1 'Instrument Serif',serif;letter-spacing:.08em;animation:intro-label 1050ms cubic-bezier(.22,1,.36,1) both}
+@keyframes intro-label{0%,16%{opacity:0;transform:translate(-50%,calc(-50% + 8px)) scale(.98)}48%,76%{opacity:.85;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,calc(-50% - 6px)) scale(1)}}
+@keyframes intro-panel-lift{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,-100%,0)}}
+/* The same navigation node stays above the intro and never restarts its entrance. */
+.site.has-intro .navigation{animation:none;opacity:1;filter:none}
+@media(max-width:767px){.loading-intro-panels{grid-template-columns:repeat(4,minmax(0,1fr))}.loading-intro-panels>span:nth-child(n+5){display:none}.loading-intro-panels>span:nth-child(4){margin-right:0}.loading-intro-label{font-size:16px;letter-spacing:.06em}}
+@media(prefers-reduced-motion:reduce){.loading-intro{animation:intro-reduced-out 220ms ease 100ms both!important}.loading-intro-panels>span{animation:none!important;transform:none;will-change:auto}.loading-intro-label{animation:none!important;opacity:.8;transform:translate(-50%,-50%)}}
+@keyframes intro-reduced-out{from{opacity:1}to{opacity:0}}
