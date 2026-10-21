@@ -170,3 +170,10 @@ a:hover .rolling-text>span,a:focus-visible .rolling-text>span,.work-card:hover .
 .hero-ripple.ripple-active{opacity:1}
 .hero-portrait.ripple-active,.hero-side-name.ripple-active{opacity:0!important}
 @media(max-width:767px),(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){.hero-ripple{display:none}.hero-portrait.ripple-active,.hero-side-name.ripple-active{opacity:1!important}}
+
+/* Outer wrappers own scroll movement; inner surfaces own only pixel distortion. */
+.hero-parallax-layer{position:absolute;inset:0;pointer-events:none;transform:translate3d(0,var(--scroll-y,0px),0);z-index:0}
+.hero-parallax-layer[data-parallax-layer="portrait"]{z-index:1}
+.hero-parallax-layer[data-parallax-layer="jin"]{z-index:2}
+@media(min-width:768px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.hero-parallax-layer{will-change:transform}}
+@media(max-width:767px),(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){.hero-parallax-layer{transform:none;will-change:auto}}

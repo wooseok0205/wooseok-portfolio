@@ -226,8 +226,6 @@ function App() {
     </div>
     <main className="stacked-main">
       <section id="home" ref={hero} className="hero stack-section" aria-labelledby="hero-title" data-figma-node="7361:258">
-        <p className="hero-side-name hero-wooseok">WOOSEOK</p>
-        <p className="hero-side-name hero-jin">JIN</p>
         <PortraitRipple src={asset('hero-figma-v3')} />
         <div className="hero-copy"><h1 id="hero-title"><AnimatedText text="BETWEEN" /><br /><AnimatedText text="ART & LOGIC" /></h1><p className="hero-tagline reveal">Translating brand philosophy into visual language.</p></div>
         <div className="hero-meta hero-meta-left"><p>01 / PORTFOLIO<br /><br />2026</p></div>

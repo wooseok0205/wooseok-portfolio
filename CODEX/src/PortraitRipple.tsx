@@ -51,6 +51,8 @@ type Surface = {
   texture: WebGLTexture
   uniforms: { time: WebGLUniformLocation | null; ripples: WebGLUniformLocation | null; directions: WebGLUniformLocation | null; layer: WebGLUniformLocation | null; height: WebGLUniformLocation | null }
   release: () => void
+  bounds: { left: number; bottom: number; width: number; height: number }
+  key: 'portrait' | 'wooseok' | 'jin'
 }
 
 /** Three GPU surfaces, one pointer source, clock, ripple history and animation loop. */
@@ -60,9 +62,89 @@ export function PortraitRipple({ src }: { src: string }) {
   const wooseokCanvasRef = useRef<HTMLCanvasElement>(null)
   const jinCanvasRef = useRef<HTMLCanvasElement>(null)
 
+  const offsets = useRef({ portrait: 0, wooseok: 0, jin: 0 })
+
+  useEffect(() => {
+    const hero = imageRef.current?.closest<HTMLElement>('.hero')
+    if (!hero) return
+    const keys = ['portrait', 'wooseok', 'jin'] as const
+    const wrappers = keys.map(key => hero.querySelector<HTMLElement>(`[data-parallax-layer="${key}"]`)!)
+    const enabled = matchMedia('(min-width: 768px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)')
+    let frame = 0, previous = 0, target = 0, changedAt = 0, direction = 1
+    let history: { time: number; value: number }[] = []
+    const write = (key: typeof keys[number], index: number, value: number) => {
+      offsets.current[key] = value
+      wrappers[index].style.setProperty('--scroll-y', `${value.toFixed(3)}px`)
+    }
+    const sample = (time: number) => {
+      for (let i = history.length - 1; i >= 0; i--) {
+        if (history[i].time <= time) {
+          const next = history[i + 1]
+          if (!next) return history[i].value
+          const mix = (time - history[i].time) / Math.max(1, next.time - history[i].time)
+          return history[i].value + (next.value - history[i].value) * mix
+        }
+      }
+      return history[0]?.value ?? target
+    }
+    const animate = (time: number) => {
+      frame = 0
+      const dt = Math.min(time - (previous || time - 16), 64)
+      previous = time
+      history.push({ time, value: target })
+      while (history.length > 2 && history[1].time < time - 400) history.shift()
+      let settled = time - changedAt > 150
+      keys.forEach((key, index) => {
+        // Reverse the short stagger when returning upward.
+        const delay = (direction > 0 ? index : 2 - index) * 70
+        const goal = sample(time - delay)
+        const current = offsets.current[key]
+        const value = current + (goal - current) * (1 - Math.exp(-dt / 150))
+        if (Math.abs(target - value) > .015) settled = false
+        write(key, index, value)
+      })
+      if (settled) { keys.forEach((key, index) => write(key, index, target)); previous = 0 }
+      else frame = requestAnimationFrame(animate)
+    }
+    const update = () => {
+      if (!enabled.matches) {
+        cancelAnimationFrame(frame); frame = 0; previous = 0; target = 0; history = []
+        keys.forEach((key, index) => write(key, index, 0))
+        return
+      }
+      const start = Number(hero.dataset.stackStart || 0)
+      const progress = Math.max(0, Math.min(1, (window.scrollY - start) / Math.max(1, hero.offsetHeight)))
+      const next = progress * 50
+      if (Math.abs(next - target) > .001) {
+        direction = next > target ? 1 : -1
+        changedAt = performance.now()
+        if (!history.length) history = [{ time: changedAt - 200, value: target }]
+        history.push({ time: changedAt, value: target }, { time: changedAt, value: next })
+        target = next
+      }
+      if (!frame && !document.hidden) frame = requestAnimationFrame(animate)
+    }
+    const visibility = () => {
+      if (document.hidden) { cancelAnimationFrame(frame); frame = 0; previous = 0 }
+      else update()
+    }
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    enabled.addEventListener('change', update)
+    document.addEventListener('visibilitychange', visibility)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', update); window.removeEventListener('resize', update)
+      enabled.removeEventListener('change', update)
+      document.removeEventListener('visibilitychange', visibility)
+      keys.forEach((key, index) => write(key, index, 0))
+    }
+  }, [])
+
   useEffect(() => {
     const image = imageRef.current
-    const hero = image?.parentElement
+    const hero = image?.closest<HTMLElement>('.hero')
     const wooseok = hero?.querySelector<HTMLElement>('.hero-wooseok')
     const jin = hero?.querySelector<HTMLElement>('.hero-jin')
     const imageCanvas = imageCanvasRef.current, wooseokCanvas = wooseokCanvasRef.current, jinCanvas = jinCanvasRef.current
@@ -114,7 +196,8 @@ export function PortraitRipple({ src }: { src: string }) {
           gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE)
           gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE)
           gl.uniform1i(gl.getUniformLocation(program, 'uImage'), 0)
-          surfaces.push({ element, canvas, gl, program, texture, release, uniforms: {
+          surfaces.push({ element, canvas, gl, program, texture, release,
+            key: canvas.dataset.rippleLayer as Surface['key'], bounds: { left: 0, bottom: 0, width: 1, height: 1 }, uniforms: {
             time: gl.getUniformLocation(program, 'uTime'), ripples: gl.getUniformLocation(program, 'uRipples[0]'),
             directions: gl.getUniformLocation(program, 'uDirections[0]'), layer: gl.getUniformLocation(program, 'uLayer'), height: gl.getUniformLocation(program, 'uReferenceHeight'),
           } })
@@ -133,7 +216,9 @@ export function PortraitRipple({ src }: { src: string }) {
           frame = 0
           const now = time()
           if (!visible || document.hidden || now - lastInput > 1.75 || surfaces.some(s => s.gl.isContextLost())) { hide(); return }
-          for (const { gl, uniforms, element, canvas } of surfaces) {
+          for (const { gl, uniforms, element, canvas, bounds, key } of surfaces) {
+            // The shader samples the current visual location after the outer wrapper moves.
+            gl.uniform4f(uniforms.layer, bounds.left, bounds.bottom - offsets.current[key], bounds.width, bounds.height)
             gl.uniform1f(uniforms.time, now)
             gl.uniform4fv(uniforms.ripples, ripples); gl.uniform2fv(uniforms.directions, directions)
             gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
@@ -149,13 +234,15 @@ export function PortraitRipple({ src }: { src: string }) {
             const rect = element.getBoundingClientRect()
             const padding = element === image ? 0 : 12
             const width = rect.width + padding * 2, height = rect.height + padding * 2
-            const left = rect.left - parent.left - padding, top = rect.top - parent.top - padding
+            const left = rect.left - parent.left - padding
+            const top = rect.top - parent.top - padding - offsets.current[surface.key]
+            surface.bounds = { left, bottom: parent.height - top - height, width, height }
             canvas.style.left = `${left}px`; canvas.style.top = `${top}px`
             canvas.style.width = `${width}px`; canvas.style.height = `${height}px`
             const ratio = Math.min(devicePixelRatio || 1, 1.5, 1400 / Math.max(width, height, 1))
             canvas.width = Math.max(1, Math.round(width * ratio)); canvas.height = Math.max(1, Math.round(height * ratio))
             gl.viewport(0, 0, canvas.width, canvas.height)
-            gl.uniform4f(uniforms.layer, left, parent.height - top - height, width, height)
+            gl.uniform4f(uniforms.layer, left, surface.bounds.bottom - offsets.current[surface.key], width, height)
             gl.uniform1f(uniforms.height, referenceHeight)
             gl.bindTexture(gl.TEXTURE_2D, texture)
             if (element === image) {
@@ -233,9 +320,17 @@ export function PortraitRipple({ src }: { src: string }) {
   }, [src])
 
   return <>
-    <img ref={imageRef} className="hero-portrait" src={src} alt="빨간 니트를 입고 고개를 돌린 여성의 패션 포트레이트" width="868" height="1024" fetchPriority="high" />
-    <canvas ref={wooseokCanvasRef} className="hero-ripple" data-ripple-layer="wooseok" aria-hidden="true" />
-    <canvas ref={imageCanvasRef} className="hero-ripple" data-ripple-layer="portrait" aria-hidden="true" />
-    <canvas ref={jinCanvasRef} className="hero-ripple" data-ripple-layer="jin" aria-hidden="true" />
+    <div className="hero-parallax-layer" data-parallax-layer="wooseok">
+      <p className="hero-side-name hero-wooseok">WOOSEOK</p>
+      <canvas ref={wooseokCanvasRef} className="hero-ripple" data-ripple-layer="wooseok" aria-hidden="true" />
+    </div>
+    <div className="hero-parallax-layer" data-parallax-layer="portrait">
+      <img ref={imageRef} className="hero-portrait" src={src} alt="빨간 니트를 입고 고개를 돌린 여성의 패션 포트레이트" width="868" height="1024" fetchPriority="high" />
+      <canvas ref={imageCanvasRef} className="hero-ripple" data-ripple-layer="portrait" aria-hidden="true" />
+    </div>
+    <div className="hero-parallax-layer" data-parallax-layer="jin">
+      <p className="hero-side-name hero-jin">JIN</p>
+      <canvas ref={jinCanvasRef} className="hero-ripple" data-ripple-layer="jin" aria-hidden="true" />
+    </div>
   </>
 }
