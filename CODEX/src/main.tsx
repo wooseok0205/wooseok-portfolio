@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import './styles.css'
 import { PortraitRipple } from './PortraitRipple'
 import { LoadingIntro } from './LoadingIntro'
+import { BrandLogo } from './BrandLogo'
 
 const asset = (name: string) => `${import.meta.env.BASE_URL}assets/web-frames/${name}.png`
 const navigation = [['home', 'Home'], ['about', 'About'], ['projects', 'Selected Projects'], ['gallery', 'Image Gallery'], ['contact', 'Next Chapter']] as const
@@ -215,7 +216,7 @@ function App() {
   return <div className={`site has-intro ${intro ? 'is-loading' : ''} ${dark ? 'dark-theme' : ''}`}>
     {intro && <LoadingIntro onComplete={finishIntro} />}
     <a className="skip-link" href="#about" onClick={event => navigateSection(event, 'about')}>본문 바로가기</a>
-    <button className="site-logo" onClick={reloadHome} aria-label="홈페이지 새로고침" title="홈페이지 새로고침"><svg viewBox="105 -1361 2052.6 1361" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid meet"><path fill="currentColor" transform="translate(0 0) scale(1 -1)" d="M876 1361H1429V437Q1429 216 1328 112Q1217 0 966 0H876ZM105 467H710V0H645Q358 0 232 92Q105 183 105 395Z" /><path fill="currentColor" transform="translate(714.8 0) scale(1 -1)" d="M159 1361H697V0H159Z" /><path fill="currentColor" transform="translate(751.5999999999999 0) scale(1 -1)" d="M853 1361H943Q1311 1361 1382 1112Q1406 1030 1406 924V0H853ZM127 1361H665V0H127Z" /></svg></button>
+    <button className="site-logo" onClick={reloadHome} aria-label="홈페이지 새로고침" title="홈페이지 새로고침"><BrandLogo /></button>
     <div ref={navMotion} className="navigation-motion">
     <header ref={navigationRef} className={`navigation ${menu ? 'menu-open' : ''}`}>
       <div className="navigation-bar">
