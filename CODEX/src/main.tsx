@@ -94,6 +94,8 @@ function App() {
     }
     const update = () => {
       frame = 0
+      const about = sections.find(section => section.id === 'about')
+      if (navMotion.current) navMotion.current.dataset.logoTone = about && about.getBoundingClientRect().top <= 1 ? 'content' : 'hero'
       sections.forEach((section, index) => {
         const next = sections[index + 1]
         const cover = next ? Math.max(0, Math.min(1, 1 - next.getBoundingClientRect().top / innerHeight)) : 0

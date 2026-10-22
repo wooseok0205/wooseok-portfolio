@@ -143,6 +143,8 @@ a:hover .rolling-text>span,a:focus-visible .rolling-text>span,.work-card:hover .
 .navigation-motion>.navigation{background:#000000}
 /* A single inherited scroll value keeps both upper UI elements in exact sync. */
 .navigation-motion>.navigation,.navigation-motion>.site-logo{translate:0 var(--nav-shift,0px);will-change:translate}
+.navigation-motion[data-logo-tone="content"]>.site-logo{color:#000000}
+@media(max-width:767px){.navigation-motion>.site-logo{translate:0 0;will-change:auto}}
 .navigation-bar,.theme-toggle,.theme-toggle:hover,.menu-toggle,.menu-toggle:hover{background:#000000}
 .theme-glyph{display:grid;place-items:center;width:1em;height:1em;line-height:1;flex-shrink:0}
 .sun-glyph{display:block;font-size:1em;line-height:1}
