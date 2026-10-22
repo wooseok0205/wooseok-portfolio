@@ -232,36 +232,58 @@ export function PortraitRipple({ src }: { src: string }) {
           for (const surface of surfaces) {
             const { element, canvas, gl, texture, uniforms } = surface
             const rect = element.getBoundingClientRect()
-            const padding = element === image ? 0 : 12
-            const width = rect.width + padding * 2, height = rect.height + padding * 2
-            const left = rect.left - parent.left - padding
-            const top = rect.top - parent.top - padding - offsets.current[surface.key]
+            const padding = { left: 0, right: 0, top: 0, bottom: 0 }
+            let text: HTMLCanvasElement | undefined
+            let context: CanvasRenderingContext2D | null = null
+            let baseline = 0
+            const style = getComputedStyle(element)
+            const applyTextStyle = (target: CanvasRenderingContext2D) => {
+              target.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`
+              target.letterSpacing = style.letterSpacing
+              target.fillStyle = style.color
+            }
+            if (element !== image) {
+              text = document.createElement('canvas')
+              context = text.getContext('2d')
+              if (!context) throw new Error('Text texture unavailable')
+              applyTextStyle(context)
+              const metrics = context.measureText(element.textContent || '')
+              const ascent = metrics.fontBoundingBoxAscent, descent = metrics.fontBoundingBoxDescent
+              baseline = (parseFloat(style.lineHeight) - ascent - descent) / 2 + ascent
+              // Tracking can make the logical box narrower than the final glyph's ink.
+              // Include actual ink overhang on all sides, plus the 3.8px displacement
+              // limit and an extra antialiasing/filter guard. The DOM text never moves.
+              const guard = Math.ceil(3.8) + 20
+              padding.left = Math.ceil(Math.max(0, metrics.actualBoundingBoxLeft)) + guard
+              padding.right = Math.ceil(Math.max(0, metrics.actualBoundingBoxRight - rect.width)) + guard
+              padding.top = Math.ceil(Math.max(0, metrics.actualBoundingBoxAscent - baseline)) + guard
+              padding.bottom = Math.ceil(Math.max(0, baseline + metrics.actualBoundingBoxDescent - rect.height)) + guard
+            }
+            const width = rect.width + padding.left + padding.right
+            const height = rect.height + padding.top + padding.bottom
+            const left = rect.left - parent.left - padding.left
+            const top = rect.top - parent.top - padding.top - offsets.current[surface.key]
             surface.bounds = { left, bottom: parent.height - top - height, width, height }
             canvas.style.left = `${left}px`; canvas.style.top = `${top}px`
             canvas.style.width = `${width}px`; canvas.style.height = `${height}px`
-            const ratio = Math.min(devicePixelRatio || 1, 1.5, 1400 / Math.max(width, height, 1))
-            canvas.width = Math.max(1, Math.round(width * ratio)); canvas.height = Math.max(1, Math.round(height * ratio))
+            // Keep the existing photo budget, but retain native Retina resolution for text.
+            const ratio = element === image
+              ? Math.min(devicePixelRatio || 1, 1.5, 1400 / Math.max(width, height, 1))
+              : Math.min(devicePixelRatio || 1, 3, 4096 / Math.max(width, height, 1), gl.getParameter(gl.MAX_TEXTURE_SIZE) / Math.max(width, height, 1))
+            canvas.width = Math.max(1, Math.ceil(width * ratio)); canvas.height = Math.max(1, Math.ceil(height * ratio))
+            canvas.dataset.ripplePadding = `${padding.left},${padding.top},${padding.right},${padding.bottom}`
+            canvas.dataset.ripplePixelRatio = `${ratio}`
             gl.viewport(0, 0, canvas.width, canvas.height)
             gl.uniform4f(uniforms.layer, left, surface.bounds.bottom - offsets.current[surface.key], width, height)
             gl.uniform1f(uniforms.height, referenceHeight)
             gl.bindTexture(gl.TEXTURE_2D, texture)
             if (element === image) {
               gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image)
-            } else {
-              // Rasterize the real loaded typeface, tracking, line box and baseline once per resize.
-              const text = document.createElement('canvas')
+            } else if (text && context) {
               text.width = canvas.width; text.height = canvas.height
-              const context = text.getContext('2d')
-              if (!context) throw new Error('Text texture unavailable')
-              const style = getComputedStyle(element)
               context.scale(canvas.width / width, canvas.height / height)
-              context.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`
-              context.letterSpacing = style.letterSpacing
-              context.fillStyle = style.color
-              const metrics = context.measureText(element.textContent || '')
-              const ascent = metrics.fontBoundingBoxAscent, descent = metrics.fontBoundingBoxDescent
-              const baseline = padding + (parseFloat(style.lineHeight) - ascent - descent) / 2 + ascent
-              context.fillText(element.textContent || '', padding, baseline)
+              applyTextStyle(context)
+              context.fillText(element.textContent || '', padding.left, padding.top + baseline)
               gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, text)
             }
           }
