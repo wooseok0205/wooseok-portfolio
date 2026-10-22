@@ -96,7 +96,7 @@ a:hover .rolling-text>span,a:focus-visible .rolling-text>span,.work-card:hover .
 .hero{background-image:linear-gradient(137.10516575993967deg,rgba(0,19,33,.38) 5.6785%,rgba(255,255,255,.304) 116.96%),linear-gradient(90deg,rgb(63,129,181) 0%,rgb(63,129,181) 100%)}
 .site-logo{position:fixed;left:4.166667vw;top:calc(2.604167vw + max(48px,3.59375vw)*.175);width:calc(max(48px,3.59375vw)*.98030125);height:calc(max(48px,3.59375vw)*.65);z-index:25;display:flex;align-items:center;padding:0;border:0;background:transparent;color:#FFFFFF;font:400 3.541667vw/1.6 'Plaster',sans-serif;letter-spacing:-1.416667vw;text-align:left}
 .site-logo svg{display:block;width:100%;height:100%;flex-shrink:0}
-.dark-theme .site-logo{color:#fff}
+.dark-theme .site-logo{color:#FFFFFF}
 .hero-side-name{position:absolute;z-index:0;color:#fff;font:400 12.5vw/1.05 'Instrument Serif',serif;letter-spacing:-1.5vw;white-space:nowrap;pointer-events:none;animation-duration:1.5s;animation-timing-function:cubic-bezier(.22,1,.36,1);animation-delay:.25s;animation-fill-mode:both}
 .hero-wooseok{left:11.875%;top:15.903976%;animation-name:hero-wooseok-arrive}
 .hero-jin{z-index:2;left:64.947917%;top:27.231808%;animation-name:hero-jin-arrive}
@@ -143,7 +143,7 @@ a:hover .rolling-text>span,a:focus-visible .rolling-text>span,.work-card:hover .
 .navigation-motion>.navigation{background:#000000}
 /* A single inherited scroll value keeps both upper UI elements in exact sync. */
 .navigation-motion>.navigation,.navigation-motion>.site-logo{translate:0 var(--nav-shift,0px);will-change:translate}
-.navigation-motion[data-logo-tone="content"]>.site-logo{color:#000000}
+.navigation-motion[data-logo-tone="content"]>.site-logo,.dark-theme .navigation-motion[data-logo-tone="content"]>.site-logo{color:#000000}
 @media(max-width:767px){.navigation-motion>.site-logo{translate:0 0;will-change:auto}}
 .navigation-bar,.theme-toggle,.theme-toggle:hover,.menu-toggle,.menu-toggle:hover{background:#000000}
 .theme-glyph{display:grid;place-items:center;width:1em;height:1em;line-height:1;flex-shrink:0}
@@ -197,8 +197,8 @@ a:hover .rolling-text>span,a:focus-visible .rolling-text>span,.work-card:hover .
 @keyframes intro-reduced-out{from{opacity:1}to{opacity:0}}
 
 /* Shared native-shape logo: only the two outside pieces exchange and morph. */
-.brand-logo{display:block;position:relative;width:100%;height:100%;line-height:0;pointer-events:none}
-.brand-logo-stage{position:absolute;left:50%;top:50%;width:211px;height:173px;transform:translate(-50%,-50%) scale(var(--brand-scale,0));transform-origin:center}
+.brand-logo{display:block;overflow:visible;position:relative;width:100%;height:100%;line-height:0;pointer-events:none}
+.brand-logo-stage{overflow:visible;position:absolute;left:50%;top:50%;width:211px;height:173px;transform:translate(-50%,-50%) scale(var(--brand-scale,0));transform-origin:center}
 .brand-piece{position:absolute;left:0;top:0;display:block;background:currentColor;transform-origin:center;mask-repeat:no-repeat;mask-mode:alpha;will-change:transform,height,mask-position,mask-size}
 .brand-piece-patch{mask:none}
 .loading-intro-logo{color:#FFFFFF}

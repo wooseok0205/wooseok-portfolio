@@ -49,11 +49,22 @@ export function BrandLogo({ autoplay = false }: { autoplay?: boolean }) {
     if (!host) return
     const layers = Array.from(host.querySelectorAll<HTMLElement>('.brand-piece'))
     const button = host.closest('button'), reduced = matchMedia('(prefers-reduced-motion: reduce)')
-    let frame = 0, started = 0, running = false, hovered = false, focused = false
+    let frame = 0, started = 0, running = false, hovered = false, focused = false, renderScale = 1
     const paint = (state: Piece[]) => state.forEach((p, i) => {
       const el = layers[i]
-      el.style.width = '57px'; el.style.height = `${p.h}px`
-      el.style.transform = `translate(${p.x - 93 - 28.5}px,${p.y - p.h / 2}px) rotate(${p.rotation}deg)`
+      let x = p.x - 93 - 28.5, top = p.y - p.h / 2, height = p.h
+      if (i === 3 && p.opacity > 0 && Math.abs(state[2].rotation - 180) < .001) {
+        // Both pieces use the same seam anchor. Cover 0.75 CSS px inside the
+        // upper piece, independently of responsive stage scale and pixel ratio.
+        // The patch's outside bottom edge and all prototype poses stay unchanged.
+        const upper = state[2], bottom = top + height
+        const join = upper.y + upper.h / 2
+        x = upper.x - 93 - 28.5
+        top = Math.min(top, join - .75 / renderScale)
+        height = bottom - top
+      }
+      el.style.width = '57px'; el.style.height = `${height}px`
+      el.style.transform = `translate(${x}px,${top}px) rotate(${p.rotation}deg)`
       el.style.opacity = `${p.opacity}`
       if (i < 3) {
         el.style.maskSize = `${57 / p.sx}px ${p.h / p.sy}px`
@@ -91,7 +102,7 @@ export function BrandLogo({ autoplay = false }: { autoplay?: boolean }) {
     const focus = () => { focused = true; start() }, blur = () => { focused = false }
     const visibility = () => { if (document.hidden) reset(); else if (autoplay || hovered || focused) start() }
     const preference = () => { if (reduced.matches) reset(); else if (autoplay || hovered || focused) start() }
-    const measure = () => { const rect = host.getBoundingClientRect(); host.style.setProperty('--brand-scale', `${Math.min(rect.width / 211, rect.height / 173)}`) }
+    const measure = () => { const rect = host.getBoundingClientRect(); renderScale = Math.max(.001, Math.min(rect.width / 211, rect.height / 173)); host.style.setProperty('--brand-scale', `${renderScale}`) }
     const observer = new ResizeObserver(measure); observer.observe(host); measure(); reset()
     button?.addEventListener('pointerenter', enter); button?.addEventListener('pointerleave', exit)
     button?.addEventListener('focus', focus); button?.addEventListener('blur', blur)
