@@ -216,8 +216,8 @@ function App() {
   return <div className={`site has-intro ${intro ? 'is-loading' : ''} ${dark ? 'dark-theme' : ''}`}>
     {intro && <LoadingIntro onComplete={finishIntro} />}
     <a className="skip-link" href="#about" onClick={event => navigateSection(event, 'about')}>본문 바로가기</a>
-    <button className="site-logo" onClick={reloadHome} aria-label="홈페이지 새로고침" title="홈페이지 새로고침"><BrandLogo /></button>
     <div ref={navMotion} className="navigation-motion">
+    <button className="site-logo" onClick={reloadHome} aria-label="홈페이지 새로고침" title="홈페이지 새로고침"><BrandLogo /></button>
     <header ref={navigationRef} className={`navigation ${menu ? 'menu-open' : ''}`}>
       <div className="navigation-bar">
       <button className="nav-icon theme-toggle" onClick={() => setDark(value => !value)} aria-label={dark ? '밝은 테마로 전환' : '어두운 테마로 전환'} aria-pressed={dark}><span className={`theme-glyph ${dark ? 'is-dark' : ''}`} aria-hidden="true"><span className="theme-state theme-sun"><span className="sun-glyph">☼</span></span><span className="theme-state theme-moon"><img className="moon-icon" src={`${import.meta.env.BASE_URL}assets/icons/moon-balanced.svg`} width="28" height="28" alt="" /></span></span></button>

@@ -94,7 +94,7 @@ a:hover .rolling-text>span,a:focus-visible .rolling-text>span,.work-card:hover .
 /* WEB 01 / Hero and WEB 02 / About — Figma update, October 21. */
 @font-face{font-family:'Plaster';src:url('/fonts/plaster.ttf') format('truetype');font-weight:400;font-display:swap}
 .hero{background-image:linear-gradient(137.10516575993967deg,rgba(0,19,33,.38) 5.6785%,rgba(255,255,255,.304) 116.96%),linear-gradient(90deg,rgb(63,129,181) 0%,rgb(63,129,181) 100%)}
-.site-logo{position:absolute;left:4.166667vw;top:calc(2.604167vw + max(48px,3.59375vw)*.175);width:calc(max(48px,3.59375vw)*.98030125);height:calc(max(48px,3.59375vw)*.65);z-index:25;display:flex;align-items:center;padding:0;border:0;background:transparent;color:#000;font:400 3.541667vw/1.6 'Plaster',sans-serif;letter-spacing:-1.416667vw;text-align:left}
+.site-logo{position:fixed;left:4.166667vw;top:calc(2.604167vw + max(48px,3.59375vw)*.175);width:calc(max(48px,3.59375vw)*.98030125);height:calc(max(48px,3.59375vw)*.65);z-index:25;display:flex;align-items:center;padding:0;border:0;background:transparent;color:#FFFFFF;font:400 3.541667vw/1.6 'Plaster',sans-serif;letter-spacing:-1.416667vw;text-align:left}
 .site-logo svg{display:block;width:100%;height:100%;flex-shrink:0}
 .dark-theme .site-logo{color:#fff}
 .hero-side-name{position:absolute;z-index:0;color:#fff;font:400 12.5vw/1.05 'Instrument Serif',serif;letter-spacing:-1.5vw;white-space:nowrap;pointer-events:none;animation-duration:1.5s;animation-timing-function:cubic-bezier(.22,1,.36,1);animation-delay:.25s;animation-fill-mode:both}
@@ -140,7 +140,9 @@ a:hover .rolling-text>span,a:focus-visible .rolling-text>span,.work-card:hover .
 .stacked-main>.cta{background-color:#171717}
 .hero-copy{opacity:1;transform:none}
 .navigation-motion{display:contents}
-.navigation-motion>.navigation{background:#000000;translate:0 var(--nav-shift,0px);will-change:translate}
+.navigation-motion>.navigation{background:#000000}
+/* A single inherited scroll value keeps both upper UI elements in exact sync. */
+.navigation-motion>.navigation,.navigation-motion>.site-logo{translate:0 var(--nav-shift,0px);will-change:translate}
 .navigation-bar,.theme-toggle,.theme-toggle:hover,.menu-toggle,.menu-toggle:hover{background:#000000}
 .theme-glyph{display:grid;place-items:center;width:1em;height:1em;line-height:1;flex-shrink:0}
 .sun-glyph{display:block;font-size:1em;line-height:1}
@@ -152,7 +154,7 @@ a:hover .rolling-text>span,a:focus-visible .rolling-text>span,.work-card:hover .
   .hero-tagline{font-size:min(2.083333vw,3.00075vh);letter-spacing:.04em}
   .hero-copy{gap:min(1.041667vw,1.500375vh)}
 }
-@media(prefers-reduced-motion:reduce){.stacked-main>.stack-section::after{opacity:0}.navigation-motion>.navigation{will-change:auto}}
+@media(prefers-reduced-motion:reduce){.stacked-main>.stack-section::after{opacity:0}.navigation-motion>.navigation,.navigation-motion>.site-logo{will-change:auto}}
 
 /* Reversible sun/moon transition. */
 .theme-glyph{position:relative}
@@ -205,4 +207,4 @@ a:hover .rolling-text>span,a:focus-visible .rolling-text>span,.work-card:hover .
 @media(max-width:767px){.loading-intro-logo{width:64px;height:42.5674px}}
 @media(prefers-reduced-motion:reduce){.loading-intro-logo{animation:none!important;opacity:1;transform:translate(-50%,0)}.loading-intro .loading-intro-label{animation:none!important;opacity:1;transform:translate(-50%,-50%)}}
 
-@media(min-width:768px){.hero-wooseok{font-size:260px}.hero-jin{font-size:320px}}
+@media(min-width:768px){.hero-wooseok{font-size:240px}.hero-jin{font-size:300px}}
