@@ -210,4 +210,4 @@ a:hover .rolling-text>span,a:focus-visible .rolling-text>span,.work-card:hover .
 @media(max-width:767px){.loading-intro-logo{width:64px;height:42.5674px}}
 @media(prefers-reduced-motion:reduce){.loading-intro-logo{animation:none!important;opacity:1;transform:translate(-50%,0)}.loading-intro .loading-intro-label{animation:none!important;opacity:1;transform:translate(-50%,-50%)}}
 
-@media(min-width:768px){.hero-wooseok{font-size:240px}.hero-jin{font-size:300px}}
+@media(min-width:768px){.hero-wooseok{font-size:240px}.hero-jin{font-size:280px}}
