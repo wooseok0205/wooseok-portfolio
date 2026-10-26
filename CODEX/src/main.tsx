@@ -223,7 +223,7 @@ function App() {
     <header ref={navigationRef} className={`navigation ${menu ? 'menu-open' : ''}`}>
       <div className="navigation-bar">
       <button className="nav-icon theme-toggle" onClick={() => setDark(value => !value)} aria-label={dark ? '밝은 테마로 전환' : '어두운 테마로 전환'} aria-pressed={dark}><span className={`theme-glyph ${dark ? 'is-dark' : ''}`} aria-hidden="true"><span className="theme-state theme-sun"><span className="sun-glyph">☼</span></span><span className="theme-state theme-moon"><img className="moon-icon" src={`${import.meta.env.BASE_URL}assets/icons/moon-balanced.svg`} width="28" height="28" alt="" /></span></span></button>
-      <a className="nav-brand" href="#home" onClick={event => navigateSection(event, 'home')} aria-label="Wooseok Jin, 처음으로">PORTFOLIO</a>
+      <a className="nav-brand" href="#home" onClick={event => navigateSection(event, 'home')} aria-label="Wooseok Jin, 처음으로">WOOSEOK JIN</a>
       <button ref={trigger} className="nav-icon menu-toggle" onClick={() => setMenu(!menu)} aria-label={menu ? '메뉴 닫기' : '메뉴 열기'} aria-controls="navigation-panel" aria-expanded={menu}><span /><span /><span /></button>
       </div>
       <div id="navigation-panel" ref={menuPanel} className="navigation-panel" inert={!menu} aria-hidden={!menu}>
