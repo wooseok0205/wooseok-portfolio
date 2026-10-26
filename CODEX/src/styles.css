@@ -216,17 +216,17 @@ a:hover .rolling-text>span,a:focus-visible .rolling-text>span,.work-card:hover .
 @media(max-width:767px){
   html{scrollbar-width:none}
   ::-webkit-scrollbar{width:0;height:0}
-  .stacked-main>.hero{height:max(100svh,225.066667vw);min-height:max(100svh,225.066667vw);background-image:linear-gradient(108.36704141387253deg,rgba(0,19,33,.38) 5.6785%,rgba(255,255,255,.304) 116.96%),linear-gradient(90deg,#3f81b5,#3f81b5)}
-  .hero-portrait{left:50.133333%;top:37.6vw;bottom:auto;width:143.466667vw;height:208.266667vw;object-fit:contain;object-position:center}
+  .stacked-main>.hero{height:202.666667vw;min-height:202.666667vw;background-image:linear-gradient(110.23961481242776deg,rgba(0,19,33,.38) 5.6785%,rgba(255,255,255,.304) 116.96%),linear-gradient(90deg,#3f81b5,#3f81b5)}
+  .hero-portrait{left:50.133333%;top:21.6vw;bottom:auto;width:143.466667vw;height:208.266667vw;object-fit:contain;object-position:center}
   .hero-side-name{font-size:20.8vw;line-height:19.656vw;letter-spacing:-2.2464vw}
-  .hero-wooseok{left:8%;top:40vw}
-  .hero-jin{left:74.666667%;top:56.8vw}
-  .hero-copy{left:3.2%;top:160.266667vw;bottom:auto;width:94%;gap:6.339583vw}
+  .hero-wooseok{left:8%;top:24vw}
+  .hero-jin{left:74.666667%;top:40.8vw}
+  .hero-copy{left:3.2%;top:144.266667vw;bottom:auto;width:94%;gap:6.339583vw}
   .hero h1{font-size:17.6vw;line-height:13.65vw;letter-spacing:0}
   .hero-tagline{font-size:5.333333vw;line-height:6.96vw;letter-spacing:0;white-space:nowrap;max-width:none}
   .hero-meta{font-size:2.133333vw;line-height:1.1;letter-spacing:-.010827vw;padding-top:2.4vw}
-  .hero-meta-left{left:6.666667%;top:144.266667vw;width:17.333333vw}
-  .hero-meta-right{left:71%;right:auto;top:144.533333vw;width:24vw}
+  .hero-meta-left{left:6.666667%;top:128.266667vw;width:17.333333vw}
+  .hero-meta-right{left:71%;right:auto;top:128.533333vw;width:24vw}
   .site-logo{left:4.533333vw;top:5.866667vw;justify-content:center}
   .site-logo>.brand-logo{width:32px;height:32px;flex-shrink:0}
   .navigation{left:50%;top:5.866667vw;width:58.4vw;height:auto;border-radius:8vw}
