@@ -1,13 +1,14 @@
 /* Figma 7619:316 + 8201:805. Keep each authored 424px-tall image slot. */
 .journal.journal-gallery-v25{height:auto;padding-bottom:112rem;overflow:hidden}
-.journal .gallery.gallery-v25{height:336rem;min-height:0;align-items:start}
-.journal .gallery-v25 .gallery-left,.journal .gallery-v25 .gallery-right{display:block}
+.journal .gallery.gallery-v25{height:auto;min-height:336rem;align-items:stretch}
+.journal .gallery-v25 .gallery-left{display:block;padding-bottom:12rem}
+.journal .gallery-v25 .gallery-right{display:flex;flex-direction:column}
 .journal .gallery-v25 .eyebrow{height:18rem}
 .journal .gallery-v25 .gallery-description{height:auto;min-height:0;margin:12rem 0 0;font-size:32rem;line-height:52rem}
 .journal .gallery-v25 .gallery-lead{text-indent:280rem;line-height:45rem;margin-bottom:45rem}
-.journal .gallery-v25 .gallery-stat{position:relative;height:336rem;min-height:0;padding:0}
-.journal .gallery-v25 .gallery-mark{position:absolute;right:0;top:106rem;width:160rem;height:124rem;object-fit:contain}
-.journal .gallery-v25 .gallery-stat h3{position:absolute;right:0;top:246rem;margin:0;font-size:64rem;font-weight:500;line-height:90rem;letter-spacing:-1rem}
+.journal .gallery-v25 .gallery-stat{position:relative;flex:1;height:auto;min-height:336rem;padding:0}
+.journal .gallery-v25 .gallery-mark{position:absolute;right:0;bottom:106rem;width:160rem;height:124rem;object-fit:contain}
+.journal .gallery-v25 .gallery-stat h3{position:absolute;right:0;bottom:0;margin:0;font-size:64rem;font-weight:500;line-height:90rem;letter-spacing:-1rem}
 .gallery-strip{--gallery-card-height:424rem;--gallery-gap:20rem;position:relative;width:calc(100% + 80rem)}
 .gallery-strip-window{width:100%;overflow:hidden}
 .gallery-strip-track{display:flex;width:max-content;animation:gallery-v25-loop 120s linear infinite;animation-play-state:paused;will-change:transform}
@@ -26,13 +27,14 @@ body:has(.lightbox[open]) .gallery-strip .gallery-strip-track{animation-play-sta
 @keyframes gallery-v25-loop{to{transform:translate3d(-50%,0,0)}}
 @media(max-width:767px){
  .journal.journal-gallery-v25{padding-bottom:60px}
- .journal .gallery.gallery-v25{height:auto;grid-template-columns:1fr;gap:28px;margin-bottom:16px}
+ .journal .gallery.gallery-v25{height:auto;min-height:0;grid-template-columns:1fr;gap:28px;margin-bottom:16px}
+ .journal .gallery-v25 .gallery-left{padding-bottom:0}
  .journal .gallery-v25 .eyebrow{height:auto}
  .journal .gallery-v25 .gallery-description{margin:24px 0 0;font-size:20px;line-height:1.65;letter-spacing:-.6px}
  .journal .gallery-v25 .gallery-lead{text-indent:80px;line-height:1.5;margin-bottom:24px}
- .journal .gallery-v25 .gallery-stat{height:130px;min-height:0}
- .journal .gallery-v25 .gallery-mark{width:80px;height:62px;top:0}
- .journal .gallery-v25 .gallery-stat h3{top:80px;font-size:36px;line-height:44px}
+ .journal .gallery-v25 .gallery-stat{flex:none;height:130px;min-height:0}
+ .journal .gallery-v25 .gallery-mark{width:80px;height:62px;top:0;bottom:auto}
+ .journal .gallery-v25 .gallery-stat h3{top:80px;bottom:auto;font-size:36px;line-height:44px}
  .gallery-strip{--gallery-card-height:clamp(220px,58vw,340px);--gallery-gap:12px;width:calc(100% + 20px)}
  .gallery-card-caption{left:8px;bottom:8px;font-size:24px;line-height:30px;letter-spacing:-.5px}
  .gallery-card-caption-small{padding-left:18px;font-size:14px;line-height:22px}
