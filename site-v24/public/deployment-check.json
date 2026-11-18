@@ -1,0 +1,6 @@
+{
+  "site": "wooseok-portfolio",
+  "source": "site-v24/public",
+  "delivery": "Cloudflare Workers Builds from GitHub main",
+  "verification": "github-autodeploy-2026-11-18"
+}
