@@ -77,8 +77,38 @@ function sizeAssets(){
 sizeAssets();addEventListener('resize',sizeAssets);
 
 const observer=new IntersectionObserver(entries=>{for(const entry of entries)entry.target.classList.toggle('visible',entry.isIntersecting)},{threshold:.12});
+// One duplicate group makes the end of image 10 join image 1 without a jump.
+const galleryStripObserver=new IntersectionObserver(entries=>{
+ for(const {target,isIntersecting} of entries){
+  if(isIntersecting)target.querySelectorAll('img[loading=lazy]').forEach(img=>img.loading='eager');
+  target.classList.toggle('is-running',isIntersecting&&!document.hidden);
+ }
+},{threshold:0});
+function initGalleryStrips(){
+ galleryStripObserver.disconnect();
+ for(const strip of document.querySelectorAll('.site-surface [data-gallery-strip]')){
+  const track=strip.querySelector('.gallery-strip-track');
+  if(!track.querySelector('[data-gallery-copy]')){
+   const copy=track.firstElementChild.cloneNode(true);
+   copy.dataset.galleryCopy='true';copy.setAttribute('aria-hidden','true');
+   copy.querySelectorAll('button').forEach(button=>button.tabIndex=-1);
+   track.append(copy);
+   const toggle=strip.querySelector('.gallery-motion-toggle');
+   toggle.addEventListener('click',()=>{
+    const paused=strip.classList.toggle('is-paused');
+    toggle.setAttribute('aria-pressed',String(paused));
+    toggle.textContent=paused?'갤러리 자동 재생 시작하기':'갤러리 자동 재생 멈추기';
+   });
+  }
+  galleryStripObserver.observe(strip);
+ }
+}
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden)document.querySelectorAll('[data-gallery-strip]').forEach(el=>el.classList.remove('is-running'));
+ else initGalleryStrips();
+});
 function initPageContent(){
- initLogos();observer.disconnect();
+ initLogos();observer.disconnect();initGalleryStrips();
  document.querySelectorAll('.site-surface .tags span').forEach((tag,i)=>tag.style.setProperty('--i',i));
  document.querySelectorAll('.site-surface .reveal,.site-surface .tags,.site-surface .signature').forEach(el=>observer.observe(el));
  sizeAssets();
@@ -177,7 +207,7 @@ const hoverAudio=new Audio('/assets/hover.wav');hoverAudio.volume=.04;
 document.addEventListener('pointerover',event=>{const el=event.target.closest('a,button');if(el&&!el.contains(event.relatedTarget)&&!audio.paused){hoverAudio.currentTime=0;hoverAudio.play().catch(()=>{})}});
 
 const projectSlides=[['81e0c.png','YouTube Music — UI/UX Redesign'],['40012.png','Lasting Connection'],['4826b.png','Lasting Connection'],['7e37f.png','Image Gallery']];
-const gallerySlides=[['d1605.png','Campaign Imagery'],['204b8.png','Editorial Visuals'],['7e37f.png','Visual Experiments'],['2e38a.png','Objects']];
+const gallerySlides=[["/assets/gallery-v25/01-8201-765.png","바람이 부는 들판에 선 인물"],["/assets/gallery-v25/02-8201-767.png","에디토리얼 인물 사진"],["/assets/gallery-v25/03-8201-764.png","초록색 옷을 입은 인물과 스마트폰"],["/assets/gallery-v25/04-3ca86.png","커다란 안경을 쓴 아이의 얼굴"],["/assets/40012.png","KARMIL 향수 비주얼 스터디"],["/assets/7e37f.png","붉은 모자를 쓴 인물"],["/assets/204b8.png","햇빛에 반짝이는 물가의 인물"],["/assets/gallery-v25/08-6641f.png","푸른 모자를 쓴 인물"],["/assets/2e38a.png","밝은 벽에 드리운 야자수 그림자"],["/assets/gallery-v25/10-5dc2d.png","INSILENCE 패션 비주얼 스터디"]];
 const dialog=document.querySelector('.lightbox');let slides=projectSlides,slide=0,previousFocus;
 function renderSlide(){dialog.querySelector('.preview-image img').src=slides[slide][0].startsWith('/')?slides[slide][0]:`/assets/${slides[slide][0]}`;dialog.querySelector('.preview-image img').alt=slides[slide][1];dialog.querySelector('#preview-title').textContent=slides[slide][1];dialog.querySelector('.preview-count').textContent=`${String(slide+1).padStart(2,'0')} / ${String(slides.length).padStart(2,'0')}`}
 function openPreview(list,index,trigger){cancelAnimationFrame(scrollFrame);scrollFrame=0;slides=list;slide=index;previousFocus=trigger;renderSlide();dialog.showModal();document.body.style.overflow='hidden'}

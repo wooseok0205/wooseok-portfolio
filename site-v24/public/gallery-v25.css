@@ -1,0 +1,47 @@
+/* Figma 7619:316 + 8201:805. Keep each authored 424px-tall image slot. */
+.journal.journal-gallery-v25{height:auto;padding-bottom:112rem;overflow:hidden}
+.journal .gallery.gallery-v25{height:336rem;min-height:0;align-items:start}
+.journal .gallery-v25 .gallery-left,.journal .gallery-v25 .gallery-right{display:block}
+.journal .gallery-v25 .eyebrow{height:18rem}
+.journal .gallery-v25 .gallery-description{height:auto;min-height:0;margin:12rem 0 0;font-size:32rem;line-height:52rem}
+.journal .gallery-v25 .gallery-lead{text-indent:280rem;line-height:45rem;margin-bottom:45rem}
+.journal .gallery-v25 .gallery-stat{position:relative;height:336rem;min-height:0;padding:0}
+.journal .gallery-v25 .gallery-mark{position:absolute;right:0;top:106rem;width:160rem;height:124rem;object-fit:contain}
+.journal .gallery-v25 .gallery-stat h3{position:absolute;right:0;top:246rem;margin:0;font-size:64rem;font-weight:500;line-height:90rem;letter-spacing:-1rem}
+.gallery-strip{--gallery-card-height:424rem;--gallery-gap:20rem;position:relative;width:calc(100% + 80rem)}
+.gallery-strip-window{width:100%;overflow:hidden}
+.gallery-strip-track{display:flex;width:max-content;animation:gallery-v25-loop 120s linear infinite;animation-play-state:paused;will-change:transform}
+.gallery-strip-group{display:flex;flex:none;align-items:stretch;gap:var(--gallery-gap);padding-right:var(--gallery-gap)}
+.gallery-card{position:relative;display:block;flex:none;width:calc(var(--gallery-card-height) * var(--gallery-card-ratio));height:var(--gallery-card-height);padding:0;overflow:hidden;background:#eee;text-align:left}
+.gallery-card-artwork{display:block;position:relative;width:100%;height:100%;overflow:hidden;transition:transform 1s var(--ease);transform-origin:center}
+.gallery-card img{display:block;width:100%;height:100%;object-fit:cover}
+.gallery-card:hover .gallery-card-artwork{transform:scale(1.045)}
+.gallery-card:focus-visible{outline:2px solid #fff;outline-offset:-6px}
+.gallery-card-caption{position:absolute;left:12rem;bottom:12rem;color:#fff;font-size:40rem;font-weight:700;line-height:47rem;letter-spacing:-1rem;white-space:nowrap}
+.gallery-card-caption-small{padding-left:36rem;font-size:24rem;line-height:34rem}
+.gallery-card-shade{position:absolute;inset:0;background:linear-gradient(to bottom,transparent 55.273%,#0000001f)}
+.gallery-strip.is-running:not(.is-paused):not(:focus-within) .gallery-strip-track{animation-play-state:running}
+body:has(.lightbox[open]) .gallery-strip .gallery-strip-track{animation-play-state:paused}
+.gallery-motion-toggle:focus-visible{z-index:2;left:12px;top:12px;width:auto;height:auto;clip:auto;overflow:visible;padding:10px 16px;background:#fff;color:#000;border-radius:30px;font-size:12px}
+@keyframes gallery-v25-loop{to{transform:translate3d(-50%,0,0)}}
+@media(max-width:767px){
+ .journal.journal-gallery-v25{padding-bottom:60px}
+ .journal .gallery.gallery-v25{height:auto;grid-template-columns:1fr;gap:28px;margin-bottom:16px}
+ .journal .gallery-v25 .eyebrow{height:auto}
+ .journal .gallery-v25 .gallery-description{margin:24px 0 0;font-size:20px;line-height:1.65;letter-spacing:-.6px}
+ .journal .gallery-v25 .gallery-lead{text-indent:80px;line-height:1.5;margin-bottom:24px}
+ .journal .gallery-v25 .gallery-stat{height:130px;min-height:0}
+ .journal .gallery-v25 .gallery-mark{width:80px;height:62px;top:0}
+ .journal .gallery-v25 .gallery-stat h3{top:80px;font-size:36px;line-height:44px}
+ .gallery-strip{--gallery-card-height:clamp(220px,58vw,340px);--gallery-gap:12px;width:calc(100% + 20px)}
+ .gallery-card-caption{left:8px;bottom:8px;font-size:24px;line-height:30px;letter-spacing:-.5px}
+ .gallery-card-caption-small{padding-left:18px;font-size:14px;line-height:22px}
+}
+@media(prefers-reduced-motion:reduce){
+ .gallery-strip .gallery-strip-track{animation:none;transform:none;will-change:auto}
+ .gallery-strip-window{overflow-x:auto;overscroll-behavior-x:contain}
+ .gallery-strip-group[aria-hidden=true]{display:none}
+ .gallery-card-artwork{transition:none}
+ .gallery-card:hover .gallery-card-artwork{transform:none}
+ .gallery-motion-toggle{display:none}
+}
