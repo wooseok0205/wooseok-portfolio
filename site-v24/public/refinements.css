@@ -1,0 +1,13 @@
+/* v17: Figma photo viewports retain their aspect ratios at every width. */
+.home-artwork{position:absolute;display:block;left:0;top:0;bottom:0;width:99.5423341%;overflow:hidden}.home-artwork .project-image{transition:transform 1s var(--ease)}.home-photo-shade{background:linear-gradient(transparent,#00000057)}.project.karmil .project-title{left:32rem;top:auto;bottom:20rem;font-size:32rem;line-height:48rem;font-weight:600;letter-spacing:0}.project.livart .project-title{left:32rem;top:auto;bottom:20rem;font-size:36rem;line-height:48rem;font-weight:600;letter-spacing:0}.profile{position:relative;overflow:hidden;aspect-ratio:874/804;min-height:0;height:auto;align-self:start;width:100%}.profile img{position:absolute}.journal-page .journal-media{position:relative;width:100%;height:auto;aspect-ratio:868/703;overflow:hidden}.journal-page .journal-media img{max-width:none}.article-cover{position:relative;overflow:hidden;height:auto;aspect-ratio:1760/1192}.article-related-card{position:relative;width:100%!important;height:auto!important;aspect-ratio:870/856;overflow:hidden}.article-cover img,.article-related-card img{max-width:none}.article-body{min-width:0}.article-body>div,.article-body>p{min-width:0}
+@media(max-width:767px){.project.karmil .project-title,.project.livart .project-title{left:18px;bottom:16px;top:auto;font-size:16px;line-height:24px;right:12px}.home-artwork{width:100%}.article-cover{height:auto;aspect-ratio:1760/1192}.article-related-card{aspect-ratio:870/856}.profile{aspect-ratio:874/804}}
+
+/* v20: use the complete Figma thumbnail export, including its authored crop. */
+.projects-page .catalog-card{height:auto}
+.projects-page .catalog-media[data-flat-thumbnail]{height:auto;aspect-ratio:870/756;background:transparent}
+.journal-page .journal-media[data-flat-thumbnail]{height:auto;aspect-ratio:868/703;background:transparent}
+[data-flat-thumbnail] img[data-figma-thumbnail]{display:block;position:static;width:100%;height:auto;max-width:100%;object-fit:contain;object-position:center;transform-origin:center;margin:0;padding:0}
+
+/* v23: render the finished Figma Journal cover once, with no additional crop. */
+.article-cover[data-flat-cover]{height:auto;aspect-ratio:1760/1192}
+.article-cover[data-flat-cover]>img[data-figma-cover]{position:static;display:block;width:100%;height:auto;max-width:100%;object-fit:contain;object-position:center;transform:none;margin:0}

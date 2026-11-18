@@ -1,0 +1,7 @@
+/* The complete Figma card is one visual, including its typography. */
+.work .project[data-unified-artwork]{height:auto;aspect-ratio:874/600}
+.project-card-artwork{position:absolute;display:block;inset:0;transform:scale(1);transform-origin:center;transition:transform 1s var(--ease);will-change:transform}
+.project-card-artwork>.project-card-image{display:block;position:static;width:100%;height:auto;max-width:100%;object-fit:contain;transform:none}
+.project[data-unified-artwork]:hover .project-card-artwork,.project[data-unified-artwork]:focus-visible .project-card-artwork{transform:scale(1.035)}
+@media(min-width:768px){.work{height:auto;padding-bottom:60rem}.work-heading h2{font-size:16rem;line-height:17rem}}
+@media(prefers-reduced-motion:reduce){.project-card-artwork{transition:none;will-change:auto}}

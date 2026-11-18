@@ -1,0 +1,21 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="337.857" height="280.05" viewBox="0 0 337.857 280.05" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="&#235;&#161;&#156;&#234;&#179;&#160; 2">
+<path id="Vector" d="M152 140H185.857V0H128.3L152 10V89V110L152 115V140Z" fill="black"/>
+<g id="Vector_2">
+<path d="M197.857 0H337.857C337.857 54.6734 337.857 130 337.857 140H286.857L307.857 130V51V30H286.857H207.857L197.857 51L197.857 0Z" fill="black"/>
+<mask id="stroke0_0_4" fill="white">
+<path d="M197.857 0H337.857C337.857 54.6734 337.857 130 337.857 140H286.857L307.857 130V51V30H286.857H207.857L197.857 51L197.857 0Z"/>
+</mask>
+<path d="M197.857 0H337.857C337.857 54.6734 337.857 130 337.857 140H286.857L307.857 130V51V30H286.857H207.857L197.857 51L197.857 0Z" stroke-width="2" stroke="black" mask="url(#stroke0_0_4)"/>
+</g>
+<g id="Arrow / up-right" clip-path="url(#clip0_0_4)">
+<path id="Vector_3" d="M140 280L-0.000308037 280L-0.000308037 140L50.9997 140L29.9997 150L29.9997 229L29.9997 241V250H39.4999H50.9997L130 250L140 229L140 280Z" fill="black"/>
+</g>
+<path id="Vector_4" d="M185.857 139.95H152L152 279.95L211.5 280.05L185.857 269.95L185.857 190.95V169.95L185.857 164.95V139.95Z" fill="black"/>
+</g>
+<defs>
+<clipPath id="clip0_0_4">
+<rect width="140" height="140" fill="white" transform="translate(0 140)"/>
+</clipPath>
+</defs>
+</svg>
