@@ -1,7 +1,7 @@
 // Project work is displayed as finished images exported directly from Figma.
 (()=>{
  let queued=false,viewer=null,current=null,lastTrigger=null,zoom=1,scale=1;
- function layout(){queued=false;document.querySelectorAll('.case-scale').forEach(wrapper=>{if(!wrapper.clientWidth)return;const ratio=wrapper.clientWidth/Number(wrapper.dataset.designWidth),design=wrapper.querySelector(':scope>.figma-design');if(!design)return;wrapper.style.height=Number(wrapper.dataset.designHeight)*ratio+'px';design.style.transform=`scale(${ratio})`});if(viewer?.open)renderZoom(false)}
+ function layout(){queued=false;document.querySelectorAll('.case-scale').forEach(wrapper=>{if(!wrapper.clientWidth)return;const ratio=wrapper.clientWidth/Number(wrapper.dataset.designWidth),design=wrapper.querySelector(':scope>.figma-design');if(!design)return;wrapper.style.height=Number(wrapper.dataset.designHeight)*ratio+'px';design.style.transform=`scale(${ratio})`});document.querySelectorAll('.case-fixed-layout').forEach(wrapper=>{const scene=wrapper.querySelector(':scope>.case-fixed-scene');if(!scene||!wrapper.clientWidth)return;const ratio=wrapper.clientWidth/1760;wrapper.style.height=Number(wrapper.dataset.fixedHeight)*ratio+'px';scene.style.transform=`scale(${ratio})`});if(viewer?.open)renderZoom(false)}
  function schedule(){if(!queued){queued=true;requestAnimationFrame(layout)}}
  function createViewer(){
   if(viewer)return;
