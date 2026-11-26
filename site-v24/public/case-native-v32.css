@@ -1,0 +1,54 @@
+@font-face{font-family:"Case Inter";src:url('/assets/case-fonts-v32/Inter.ttf') format('truetype');font-weight:100 900;font-display:swap}
+@font-face{font-family:"Case Anton";src:url('/assets/case-fonts-v32/Anton.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:"Case Nunito";src:url('/assets/case-fonts-v32/Nunito.ttf') format('truetype');font-weight:200 1000;font-display:swap}
+@font-face{font-family:"Case Noto Sans KR";src:url('/assets/case-fonts-v32/NotoSansKR.ttf') format('truetype');font-weight:100 900;font-display:swap}
+.case-native{width:100%;font:400 16px/1.5 Pretendard,Arial,sans-serif;color:#1c1c1c;word-break:keep-all;overflow-wrap:normal}
+.case-native *{box-sizing:border-box}
+.case-native-chapter{position:relative;width:100%;margin:0;padding:0;scroll-margin-top:84px}
+.case-desktop-scene,.case-figure{position:relative;isolation:isolate;container-type:inline-size;overflow:hidden;width:100%}
+.case-native .case-node{position:absolute;display:block;margin:0;padding:0;border:0;min-width:0;max-width:none;border-radius:0;box-sizing:border-box}
+.case-native .case-copy{white-space:pre-wrap;overflow:visible;text-transform:none;font-style:normal;user-select:text;cursor:text}
+.case-copy span{white-space:inherit}
+.case-native .case-photo{background:transparent;appearance:none;line-height:0}
+.case-native button.case-photo{cursor:zoom-in}
+.case-native .case-photo:not(button){pointer-events:none}
+.case-native .case-photo>img{display:block;width:100%;height:100%;object-fit:fill;max-width:none}
+.case-native button:focus-visible{outline:2px solid #ff542e;outline-offset:-3px}
+.case-native .case-mobile-scene{display:none}
+.case-native-photo img,.case-flow-photo>img{display:block;width:100%;height:auto;max-width:100%;object-fit:contain}
+.case-flow-photo{display:block;margin:0;padding:0;border:0;width:100%;background:transparent;line-height:0;text-align:left;cursor:zoom-in}
+.case-native-photo{padding:0;margin:0}
+@media(max-width:1024px){
+ .case-native .case-desktop-scene{display:none}
+ .case-native .case-mobile-scene{display:flex;flex-direction:column;gap:28px;padding:36px 20px 44px;min-width:0;overflow:hidden}
+ .case-native .case-native-chapter+.case-native-chapter .case-mobile-scene{border-top:1px solid #8882}
+ .case-native .case-flow-group{display:flex;position:relative;flex-direction:column;gap:18px;min-width:0;width:100%;margin:0;padding:0}
+ .case-native .case-flow-card{padding:20px;gap:16px}
+ .case-native .case-flow-copy{position:static;display:block;margin:0;padding:0;height:auto;min-width:0;max-width:100%;white-space:normal;text-transform:none;font-style:normal;word-break:keep-all;overflow-wrap:normal;user-select:text}
+ .case-native .case-flow-heading{font-size:28px;line-height:1.35;font-weight:700;letter-spacing:-.02em}
+ .case-native .case-flow-subheading{font-size:20px;line-height:1.5;font-weight:600}
+ .case-native .case-flow-body{font-size:16px;line-height:1.75}
+ .case-native .case-flow-label{font-size:14px;line-height:1.65}
+ .case-native .case-flow-copy span{font-size:inherit;line-height:inherit;letter-spacing:inherit}
+ .case-native .case-figure{margin-top:8px;flex:none;min-width:0}
+ .case-native .case-photo-card{min-height:360px;justify-content:flex-end;padding:24px;background-position:center;background-size:cover}
+ .case-native .case-photo-card .case-flow-copy{color:white!important;text-shadow:0 1px 6px #0008}
+ .case-native .case-photo-card .case-flow-copy span{color:inherit!important}
+ .case-native .case-photo-caption{display:block;padding:12px 0;font:400 14px/20px Pretendard,Arial,sans-serif;color:inherit;text-align:right}
+ .case-native .case-compare-card{padding:20px;background:#8881;border:1px solid #8884;border-radius:12px}
+ .case-native .case-compare-card>.case-flow-copy{font-size:22px;margin-bottom:20px}
+ .case-native .case-compare-card dl{display:flex;flex-direction:column;gap:18px;margin:0}
+ .case-native .case-compare-card dl>div{display:flex;flex-direction:column;gap:6px}
+ .case-native .case-compare-card dt{font-size:14px;line-height:1.5;color:#777}
+ .case-native .case-compare-card dd{margin:0;font-size:16px;line-height:1.75;word-break:keep-all}
+ .case-native .case-background-card{display:flex;flex-direction:column;gap:18px;padding:20px;border:1px solid #8884;border-radius:12px}
+ .case-native .case-mobile-cover{padding:0;gap:0}
+ .case-native .case-mobile-cover>.case-figure{margin:0}
+ .case-native .case-mobile-cover-copy{display:flex;flex-direction:column;gap:24px;padding:32px 24px 40px}
+ .case-native .case-mobile-cover-copy .case-flow-heading{font-size:32px;line-height:1.3}
+ .case-native .case-mobile-cover-copy .case-flow-body{font-size:16px}
+ .case-native [data-case-chapter="8431:5364"] .case-mobile-cover-copy{background:#004474}
+ .case-native [data-case-chapter="7823:1008"] .case-mobile-cover-copy{background:#27100b}
+ .case-native-photo{padding:0}
+ .case-native-photo+.case-native-photo{margin-top:16px}
+}
