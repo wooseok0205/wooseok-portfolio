@@ -3,9 +3,11 @@
 .catalog-grid-v26 .catalog-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20rem;min-height:908rem;align-items:start}
 .catalog-grid-v26 .catalog-row-1{width:calc(100% + 14rem);grid-template-columns:minmax(0,884fr) minmax(0,870fr)}
 .projects-page .catalog-flat{position:relative;display:block;height:auto;min-width:0;overflow:hidden;gap:0}
-.catalog-card-artwork{display:block;width:100%;transform:scale(1);transform-origin:center;transition:transform 1s var(--ease)}
+.catalog-card-artwork{position:relative;display:block;width:100%;transform:none}
+.catalog-image-window{position:absolute;left:0;top:0;width:100%;height:var(--catalog-image-height);overflow:hidden}
+.catalog-flat .catalog-image-window>img{display:block;width:100%;height:auto;max-width:100%;object-fit:contain;transform:scale(1);transform-origin:50% var(--catalog-image-origin);transition:transform 1s var(--ease)}
 .catalog-flat .catalog-card-artwork>img{display:block;width:100%;height:auto;max-width:100%;object-fit:contain;transform:none}
-.catalog-flat:hover .catalog-card-artwork,.catalog-flat:focus-visible .catalog-card-artwork{transform:scale(1.035)}
+.catalog-flat:hover .catalog-image-window>img,.catalog-flat:focus-visible .catalog-image-window>img{transform:scale(1.035)}
 :is(.sea-life-case,.youtube-case){padding:204rem 80rem 40rem;word-break:keep-all;overflow-wrap:normal}
 :is(.sea-life-intro,.youtube-intro){display:grid;grid-template-columns:minmax(0,960fr) minmax(0,640fr);gap:160rem;min-height:328rem}
 :is(.sea-life-intro,.youtube-intro) h1{font-size:48rem;line-height:72rem;font-weight:700;color:#141414;margin:0 0 16rem}
@@ -64,4 +66,4 @@
  :is(.sea-life-materials,.youtube-materials) nav{gap:16px}
  :is(.sea-life-return,.youtube-return){margin-top:36px}
 }
-@media(prefers-reduced-motion:reduce){.catalog-card-artwork{transition:none}.catalog-flat:hover .catalog-card-artwork,.catalog-flat:focus-visible .catalog-card-artwork{transform:none}}
+@media(prefers-reduced-motion:reduce){.catalog-flat .catalog-image-window>img{transition:none}.catalog-flat:hover .catalog-image-window>img,.catalog-flat:focus-visible .catalog-image-window>img{transform:none}}
