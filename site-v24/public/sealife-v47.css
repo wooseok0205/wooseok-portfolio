@@ -1,0 +1,17 @@
+/* SEA LIFE's fixed Figma composition scales as a whole at every window size. */
+@font-face{font-family:'Case Anton';src:url('/assets/case-fonts-v32/Anton.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
+.sealife-case-v47{padding-top:170rem;background:#fff;overflow:hidden}
+.sea47-stage{position:relative;width:100%;aspect-ratio:1920/var(--sea-height);overflow:hidden;--sea-scale:1}
+.sea47-canvas{position:absolute;left:0;top:0;width:1920px;height:28778px;transform:scale(var(--sea-scale));transform-origin:0 0;isolation:isolate}
+.sea47-layer,.sea47-motif{position:absolute;margin:0;padding:0;transform-origin:0 0}
+.sea47-motif{left:0;top:0;pointer-events:none}
+.sea47-image{position:absolute;display:block;max-width:none;object-fit:fill;margin:0;padding:0}
+.sea47-text{position:absolute;margin:0;padding:0;white-space:pre-wrap;word-break:normal;overflow:visible;max-width:none}
+.sea47-media{display:block;border:0;border-radius:0;background:transparent;cursor:zoom-in;overflow:hidden;text-align:left}
+.sea47-media>.sea47-image{transition:transform .5s var(--ease);transform-origin:center}
+.sea47-media:hover>.sea47-image{transform:scale(1.012)}
+.sea47-media:focus-visible{outline:3px solid #1c78ad;outline-offset:5px}
+.sea47-enter{opacity:1;transition:opacity .7s var(--ease),translate .9s var(--ease)}
+.sea47-ready .sea47-enter:not(.is-shown){opacity:0;translate:0 24px}
+@media(max-width:767px){.sealife-case-v47{padding-top:88px}}
+@media(prefers-reduced-motion:reduce){.sea47-enter,.sea47-media>.sea47-image{transition:none!important;translate:none!important;transform:none!important;opacity:1!important}}
