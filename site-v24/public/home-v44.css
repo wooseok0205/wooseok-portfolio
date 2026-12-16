@@ -1,0 +1,17 @@
+/* Main homepage, Figma 総 7875:3119 — 2026-12-16. */
+main[data-home-revision="v44"] .project-grid{gap:12rem}
+main[data-home-revision="v44"] .project-card-artwork>.project-card-image{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
+main[data-home-revision="v44"] .sea-life .project-card-image{width:136.4089%;left:-18.2018%;object-fit:fill}
+main[data-home-revision="v44"] .youtube-music .project-card-image{height:109.3355%;left:-.007168%;top:-.058281%;object-fit:fill}
+main[data-home-revision="v44"] .dadok{cursor:default}
+main[data-home-revision="v44"] .gallery-card:nth-child(2) img{object-position:bottom}
+@media(min-width:768px){
+ main[data-home-revision="v44"] .introduction{margin-top:-22rem;height:336rem}
+ main[data-home-revision="v44"] .work{height:1380rem;padding-bottom:48rem}
+ main[data-home-revision="v44"] .work-heading{height:120rem}
+ main[data-home-revision="v44"] .journal.journal-gallery-v25{padding-bottom:60rem}
+ main[data-home-revision="v44"] .gallery-strip{margin-top:52rem}
+}
+
+main[data-home-revision="v44"] .profile img{position:absolute;left:0;top:0;width:100%;height:auto;max-width:none;object-fit:contain}
+@media(min-width:768px){main[data-home-revision="v44"] .gallery.gallery-v25{height:336rem;min-height:336rem}main[data-home-revision="v44"] .gallery-v25 .gallery-left{min-height:0}}
