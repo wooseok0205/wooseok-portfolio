@@ -3,7 +3,7 @@ main[data-home-revision="v44"] .project-grid{gap:12rem}
 main[data-home-revision="v44"] .project-card-artwork>.project-card-image{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
 main[data-home-revision="v44"] .sea-life .project-card-image{width:136.4089%;left:-18.2018%;object-fit:fill}
 main[data-home-revision="v44"] .youtube-music .project-card-image{height:109.3355%;left:-.007168%;top:-.058281%;object-fit:fill}
-main[data-home-revision="v44"] .dadok{cursor:default}
+main[data-home-revision="v44"] .dadok{cursor:pointer}
 main[data-home-revision="v44"] .gallery-card:nth-child(2) img{object-position:bottom}
 @media(min-width:768px){
  main[data-home-revision="v44"] .introduction{margin-top:-22rem;height:336rem}

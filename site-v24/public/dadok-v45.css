@@ -1,0 +1,19 @@
+.dadok-case{padding-top:170rem;background:#fff;overflow:hidden;--dadok-scale:1}
+.dadok-composition{width:100%;overflow:hidden}
+.dadok-panel,.dadok-space{position:relative;width:100%;aspect-ratio:1920/var(--dadok-height)}
+.dadok-panel{overflow:hidden;background:#fff}
+.dadok-canvas{position:absolute;left:0;top:0;width:1920px;transform:scale(var(--dadok-scale));transform-origin:0 0;isolation:isolate}
+.dadok-photo,.dadok-video{position:absolute;display:block;max-width:none;margin:0;object-fit:fill}
+.dadok-video{background:#fff;pointer-events:none}
+.dadok-native-text{margin:0;padding:0;min-width:0;word-break:normal}
+.dadok-motion-toggle:focus-visible{position:fixed;z-index:30;left:20px;top:90px;width:auto;height:auto;clip:auto;overflow:visible;padding:10px 18px;border-radius:30px;background:#fff;color:#000;font-size:14px;box-shadow:0 2px 20px #0002}
+@media(max-width:767px){
+ .dadok-case{padding-top:88px}
+ .dadok-story{aspect-ratio:auto;padding:28px 24px;overflow:visible}
+ .dadok-story .dadok-canvas{position:static;transform:none;width:auto;height:auto!important}
+ .dadok-story .dadok-native-text{position:static!important;width:auto!important;height:auto!important;left:auto!important;top:auto!important}
+ .dadok-story .dadok-story-label{font-size:20px!important;line-height:1.4!important;margin-bottom:18px}
+ .dadok-story .dadok-story-copy{font-size:16px!important;line-height:1.65!important;letter-spacing:-.16px!important;white-space:pre-wrap}
+ .dadok-story-copy span{font:inherit!important;line-height:inherit!important;letter-spacing:inherit!important}
+}
+@media(prefers-reduced-motion:reduce){.dadok-case .reveal{opacity:1!important;transform:none!important;transition:none!important}}

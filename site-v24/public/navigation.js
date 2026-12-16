@@ -1,7 +1,7 @@
 // Static HTML pages with progressive enhancement. The audio element stays mounted.
 (()=>{
  const surface=document.querySelector('.site-surface'),cache=new Map();
- const routes=new Set(['/','/projects/','/about/','/journal/','/contact/',"/journal/ideas-and-constraints/","/journal/team-and-personal-projects/","/journal/design-and-user-experience/","/journal/beyond-art/","/projects/youtube-music/","/projects/sea-life/","/projects/livart/"]);
+ const routes=new Set(['/','/projects/dadok/','/projects/','/about/','/journal/','/contact/',"/journal/ideas-and-constraints/","/journal/team-and-personal-projects/","/journal/design-and-user-experience/","/journal/beyond-art/","/projects/youtube-music/","/projects/sea-life/","/projects/livart/"]);
  let busy=false,pending=null,index=history.state?.index||0;
  history.scrollRestoration='manual';
  history.replaceState({...history.state,index,scroll:scrollY},'');
