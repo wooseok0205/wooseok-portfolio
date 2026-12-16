@@ -17,3 +17,8 @@
  .dadok-story-copy span{font:inherit!important;line-height:inherit!important;letter-spacing:inherit!important}
 }
 @media(prefers-reduced-motion:reduce){.dadok-case .reveal{opacity:1!important;transform:none!important;transition:none!important}}
+
+/* Each motion keeps a visible still until its own first playback frame. */
+.dadok-motion-preview{pointer-events:none}
+.dadok-video{opacity:0}
+.dadok-video.is-playing{opacity:1}
