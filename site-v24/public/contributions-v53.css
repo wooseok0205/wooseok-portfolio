@@ -1,0 +1,24 @@
+/* Figma Contributions: 1920 × 600; isolated from the existing presentations. */
+project-contributions{display:block;width:100%;background:#fff}
+.contributions53{position:relative;box-sizing:border-box;height:600rem;margin:0;background:#fff;color:#000;font-family:Pretendard,Arial,sans-serif;isolation:isolate}
+.contributions53-rule{position:absolute;left:80rem;right:80rem;top:55rem;height:8rem;background:#a5a5a5}
+.contributions53-logo{position:absolute;left:1730rem;top:105rem;width:100rem;height:77.260719rem;display:flex;align-items:flex-end;gap:9.87366rem;pointer-events:none}
+.contributions53-part{display:block;position:relative;flex:0 0 26.606339rem;width:26.606339rem;height:77.260719rem;overflow:hidden}
+.contributions53-part-0{height:32.191963rem}
+.contributions53-part img{position:absolute;display:block;max-width:none;width:445.61%;height:110.9%;left:-168.42%;top:-10.9%}
+.contributions53-part-0 img{width:408.43%;height:274.6%;left:-25.42%;top:-174.6%}
+.contributions53-part-2 img{left:-307.02%}
+.contributions53 .contributions53-title{position:absolute;left:80rem;top:234rem;margin:0;padding:0;width:max-content;max-width:calc(100% - 160rem);font-family:inherit;font-size:32rem!important;font-weight:500;line-height:1.4;letter-spacing:0;color:#777;word-break:normal;overflow-wrap:normal}
+.contributions53-text{position:absolute;left:80rem;top:295rem;width:281rem;color:#000}
+project-contributions[project="youtube-music"] .contributions53-text{width:614rem}
+.contributions53 .contributions53-text p{margin:0;padding:0;font-family:inherit;font-size:32rem!important;font-weight:400;line-height:1.4;letter-spacing:0;word-break:normal;overflow-wrap:normal}
+@media(max-width:767px){
+  .contributions53{height:auto;min-height:330px;padding:126px 24px 56px}
+  .contributions53-rule{left:24px;right:24px;top:28px;height:4px}
+  .contributions53-logo{left:auto;right:29px;top:49px;width:60px;height:46.356431px;gap:5.924196px}
+  .contributions53-part{flex-basis:15.963803px;width:15.963803px;height:46.356431px}
+  .contributions53-part-0{height:19.315178px}
+  .contributions53 .contributions53-title{position:static;width:auto;max-width:none;font-size:18px!important;line-height:1.4;margin:0 0 16px}
+  project-contributions[project] .contributions53-text{position:static;width:auto}
+  .contributions53 .contributions53-text p{font-size:18px!important;line-height:1.4}
+}
