@@ -131,7 +131,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
 matchMedia('(min-width:768px)').addEventListener('change',e=>{if(e.matches)closeMenu()});
 
 const audio=document.querySelector('#ambient'),sound=document.querySelector('.sound');
-const musicVolume=.12,fadeDuration=2400;
+const musicVolume=0.07147945722348126,fadeDuration=2400;
 let musicFade=0,musicStarting=false,musicMutedByUser=false;
 audio.volume=0;
 function syncMusicButton(){
