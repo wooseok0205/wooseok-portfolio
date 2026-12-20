@@ -7,7 +7,28 @@
  history.replaceState({...history.state,index,scroll:scrollY},'');
  function canonical(url){const u=new URL(url,location.href);if(u.pathname.endsWith('/index.html'))u.pathname=u.pathname.slice(0,-10);return u}
  function eligible(a){if(!a||a.target||a.hasAttribute('download')||a.closest('.page-snapshot'))return null;const u=canonical(a.href);return u.origin===location.origin&&routes.has(u.pathname)?u:null}
- async function getPage(url){const key=url.pathname;if(cache.has(key))return cache.get(key);const promise=fetch(key,{headers:{Accept:'text/html'}}).then(async r=>{if(!r.ok)throw new Error('Page not found');const doc=new DOMParser().parseFromString(await r.text(),'text/html');const main=doc.querySelector('.site-surface>main'),footer=doc.querySelector('.site-surface>footer');if(!main||!footer)throw new Error('Incomplete page');return {main,footer,page:main.dataset.page,title:doc.title}});cache.set(key,promise);try{return await promise}catch(e){cache.delete(key);throw e}}
+ async function getPage(url){const key=url.pathname;if(cache.has(key))return cache.get(key);const promise=fetch(key,{headers:{Accept:'text/html'}}).then(async r=>{if(!r.ok)throw new Error('Page not found');const doc=new DOMParser().parseFromString(await r.text(),'text/html');const main=doc.querySelector('.site-surface>main'),footer=doc.querySelector('.site-surface>footer');if(!main||!footer)throw new Error('Incomplete page');const styles=[...doc.querySelectorAll('link[rel~=stylesheet][href]')].map(link=>({href:link.getAttribute('href'),url:new URL(link.getAttribute('href'),url).href,media:link.media}));return {main,footer,page:main.dataset.page,title:doc.title,styles}});cache.set(key,promise);try{return await promise}catch(e){cache.delete(key);throw e}}
+ // The router keeps the document head and audio alive. Match the destination's
+ // stylesheet manifest before swapping its main content (e.g. SEA LIFE's canvas).
+ async function preparePageStyles(page){
+  let next=null;const loads=[];
+  for(const style of [...page.styles].reverse()){
+   let link=[...document.querySelectorAll('link[rel~=stylesheet][href]')].find(item=>item.href===style.url);
+   if(link){next=link;continue}
+   link=document.createElement('link');link.rel='stylesheet';
+   link.setAttribute('href',style.href.startsWith('/')?style.href:style.url);
+   if(style.media)link.media=style.media;
+   const loading=new Promise((resolve,reject)=>{
+    const timer=setTimeout(()=>fail(),8000);
+    function cleanup(){clearTimeout(timer);link.removeEventListener('load',done);link.removeEventListener('error',fail)}
+    function done(){cleanup();resolve()}
+    function fail(){cleanup();link.remove();reject(new Error('Stylesheet failed: '+style.url))}
+    link.addEventListener('load',done,{once:true});link.addEventListener('error',fail,{once:true});
+   });
+   loads.push(loading);document.head.insertBefore(link,next);next=link;
+  }
+  await Promise.all(loads);
+ }
  function currentLinks(){const page=document.body.dataset.page;document.querySelectorAll('.primary-nav a,.mobile-menu nav a,.footer-nav a').forEach(a=>{const u=canonical(a.href);if(u.pathname===(page==='home'?'/':'/'+page+'/'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
  currentLinks();
  function status(message){const el=document.querySelector('.route-status');el.textContent=message}
@@ -18,7 +39,7 @@
   if(url.pathname===location.pathname&&!pop){window.portfolio.closeMenu();window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});return}
   busy=true;status('페이지를 불러오는 중입니다.');
   try{
-   const page=await getPage(url);await warmImages(page);
+   const page=await getPage(url);await Promise.all([preparePageStyles(page),warmImages(page)]);
    const backward=pop&&nextIndex<index;
    const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
    window.portfolio.closeMenu();window.portfolio.stopScroll();document.body.classList.add('routing');
