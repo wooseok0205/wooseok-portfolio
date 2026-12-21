@@ -3,8 +3,8 @@
 @font-face{font-family:'Istok Web';src:url('/assets/youtube-v49/IstokWeb-Italic.ttf') format('truetype');font-style:italic;font-weight:400;font-display:swap}
 @font-face{font-family:'Istok Web';src:url('/assets/youtube-v49/IstokWeb-BoldItalic.ttf') format('truetype');font-style:italic;font-weight:700;font-display:swap}
 .youtube-case-v49{padding-top:170rem;background:#fff;overflow:hidden}
-.yt49-stage{position:relative;width:100%;aspect-ratio:1920/23125;--yt49-scale:1;overflow:hidden}
-.yt49-canvas{position:absolute;inset:0 auto auto 0;width:1920px;height:23125px;transform:scale(var(--yt49-scale));transform-origin:0 0;isolation:isolate}
+.yt49-stage{position:relative;width:100%;aspect-ratio:1920/22023;--yt49-scale:1;overflow:hidden}
+.yt49-canvas{position:absolute;inset:0 auto auto 0;width:1920px;height:22023px;transform:scale(var(--yt49-scale));transform-origin:0 0;isolation:isolate}
 .yt49-layer,.yt49-text{position:absolute;max-width:none;margin:0;padding:0;box-sizing:border-box}
 .yt49-text{white-space:pre-wrap;word-break:normal;overflow:visible;line-height:0}
 .yt49-text span{white-space:pre-wrap}
