@@ -1,10 +1,16 @@
 # 포트폴리오 변경 기록
 
+## V59 · 2026-12-26
+
+- sealife-v47.css에서 SEA LIFE 랜딩 페이지와 배경 모티프를 담은 이미지(8719:11898)만 마우스 오버 확대에서 제외했다. 맥북 프레임과 이미지의 상대 위치를 유지한다.
+- 클릭 확대와 다른 이미지의 호버 효과는 유지했다. README.txt에 버전을 반영했다.
+- Chrome 1400px 및 900px에서 화면 중앙과 양쪽 배경 호버 전후 이미지와 프레임 위치 및 크기가 동일함을 확인했다.
+
 ## V58 · 2026-12-21
 
 - [Figma 원본](https://www.figma.com/design/hjaR44nRtJsf42Dgc8LhLL/?node-id=9125-45965)과 대조해 YouTube Music의 남은 스마트폰과 분홍 그라데이션을 제거했다.
 - projects/youtube-music/index.html에서 기존 8초 콜라주를 y=9179로 옮기고 PROJECT GOAL 제목과 본문을 각각 x=240, 996 및 y=11083에 맞췄다. 이후 콘텐츠는 기존 간격을 유지하면서 1102px 위로 이동했다.
-- youtube-v51.css의 캔버스 높이를 같은 만큼 줄였다. README.txt 버전을 갱신했다. 두 스마트폰 제거와 제목 및 본문 좌표를 확인했다. GitHub main을 통한 Cloudflare 자동 배포 대상 버전이다.
+- youtube-v51.css의 캔버스 높이를 같은 만큼 줄였다. README.txt 버전을 갱신했다. 두 스마트폰 제거와 제목 및 본문 좌표를 확인했다. GitHub main을 통한 Cloudflare 자동 배포 대상 버전이다. • [a69dbdb](https://github.com/wooseok0205/wooseok-portfolio/commit/a69dbdb4e5af6a5d8fdd6d257785321de254a22c) 배포 후 운영 HTML과 CSS가 V58과 일치함을 확인했다.
 
 ## V57 · 2026-12-21
 
