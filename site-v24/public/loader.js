@@ -1,75 +1,107 @@
-// Observed Verris loader: six variants, 800ms per variant, spring k=500/c=80/m=1.
-// All assets are local. Branding copy remains Wooseok Jin's.
-function startReferenceLoader(onComplete){
- const loader=document.querySelector('.loader');
- if(matchMedia('(prefers-reduced-motion: reduce)').matches){loader.hidden=true;onComplete();return}
- document.body.classList.add('reference-intro');
- loader.addEventListener('wheel',event=>event.preventDefault(),{passive:false});
- loader.addEventListener('touchmove',event=>event.preventDefault(),{passive:false});
- const LINE_WIDTHS=[[119.0,195.0,178.0,163.0,135.0,175.0,94.0,119.0,84.0,65.0,82.0,65.0,74.0,32.0],[170.0,140.0,145.0,109.0,155.0,112.0,165.0,170.0,140.0,187.0,91.0,145.0,170.0,200.0],[119.0,222.0,178.0,163.0,135.0,220.0,240.0,119.0,144.0,65.0,198.0,65.0,74.0,210.0],[170.0,140.0,161.0,131.0,135.0,175.0,193.0,119.0,214.0,193.0,178.0,169.0,175.0,204.0],[160.0,160.0,160.0,160.0,160.0,160.0,160.0,160.0,160.0,160.0,160.0,160.0,160.0,160.0],[160.0,160.0,160.0,160.0,160.0,160.0,160.0,160.0,160.0,160.0,160.0,160.0,160.0,160.0]];
- const BAR_HEIGHTS=[[1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0],[25.0,25.0,25.0,25.0,23.0,21.0,20.0,16.0,14.0,12.0,9.0,5.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0],[25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,23.0,23.0,22.0,20.0,17.0,12.0,11.0,11.0,10.0,7.0,7.0,3.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0],[25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,21.0,22.0,17.0,12.0,10.0,9.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0],[25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0],[25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0,25.0]];
- const progress=['000','023','054','072','100','100'];
- const values=[[0,0,0,0],[1,2,4,3],[6,7,5,8],[9,9,9,9],[10,10,10,10],[10,10,10,10]];
- const slots=[[0,1,2,3],[1,3,0,2],[3,2,1,0],[2,0,3,1],[0,1,2,3]];
- const panels=[...loader.querySelectorAll('.loader-panel')];
- const digits=[...loader.querySelectorAll('.loader-digits span')];
- const copyright=loader.querySelector('.loader-copyright'),about=loader.querySelector('.loader-about');
- const services=loader.querySelector('.loader-services'),serviceItems=[...services.children];
- const loading=loader.querySelector('.loader-loading'),barContainer=loader.querySelector('.loader-bars');
- const lineContainer=loader.querySelector('.loader-lines');
- const lineElements=LINE_WIDTHS[0].map(()=>{const el=document.createElement('i');lineContainer.append(el);return el});
- const barElements=BAR_HEIGHTS[0].map(()=>{const el=document.createElement('i');barContainer.append(el);return el});
- const tracks=[];
- function track(el,initial,render){const t={el,current:{...initial},target:{...initial},velocity:Object.fromEntries(Object.keys(initial).map(k=>[k,0])),render};tracks.push(t);return t}
- const box=(el,v)=>{Object.assign(el.style,{left:v.x+'px',top:v.y+'px',width:v.w+'px',height:v.h+'px'});if('opacity' in v)el.style.opacity=v.opacity};
- const panelTracks=panels.map(el=>track(el,{x:0,y:0,w:0,h:0},box));
- const digitTracks=digits.map(el=>track(el,{x:0,y:0,w:18,h:33.6,opacity:1},box));
- const copyrightTrack=track(copyright,{x:64,y:64},(el,v)=>Object.assign(el.style,{left:v.x+'px',top:v.y+'px'}));
- const aboutTrack=track(about,{x:0,y:64},(el,v)=>Object.assign(el.style,{left:v.x+'px',top:v.y+'px'}));
- const servicesTrack=track(services,{x:64,y:0,h:16.8},(el,v)=>Object.assign(el.style,{left:v.x+'px',top:v.y+'px',height:v.h+'px'}));
- const serviceTracks=serviceItems.map(el=>track(el,{x:0,y:0},(el,v)=>Object.assign(el.style,{left:v.x+'px',top:v.y+'px'})));
- const loadingTrack=track(loading,{x:0,y:0,h:19.8},(el,v)=>{Object.assign(el.style,{left:v.x+'px',top:v.y+'px',height:v.h+'px'});barContainer.style.height=Math.max(1,v.h-18.8)+'px'});
- const lineTracks=lineElements.map((el,i)=>track(el,{w:LINE_WIDTHS[0][i]},(el,v)=>el.style.width=v.w+'px'));
- const barTracks=barElements.map((el,i)=>track(el,{h:BAR_HEIGHTS[0][i]},(el,v)=>el.style.height=v.h+'px'));
- function target(t,next,immediate=false){Object.assign(t.target,next);if(immediate){Object.assign(t.current,next);for(const k in t.velocity)t.velocity[k]=0}}
- let phase=0,finished=false;
- function setPhase(next,immediate=false){
-  phase=next;loader.dataset.phase=String(next);loader.dataset.progress=progress[next];
-  loader.querySelector('#load-status').textContent='Loading '+progress[next]+'%';
-  const w=loader.clientWidth,h=loader.clientHeight,mobile=innerWidth<810,pad=mobile?24:64;
-  const exiting=next===5,gridWidth=next>=4?64:48,cell=(gridWidth-12)/2;
-  const initPanels=[{x:0,y:0,w:w/2,h:h/2},{x:w/2,y:0,w:w/2,h:h/2},{x:0,y:h/2,w:w/2,h:h/2},{x:w/2,y:h/2,w:w/2,h:h/2}];
-  const exitPanels=[{x:-600,y:-400,w:600,h:400},{x:w,y:-400,w:600,h:400},{x:-600,y:h,w:600,h:400},{x:w,y:h,w:600,h:400}];
-  panelTracks.forEach((t,i)=>target(t,(exiting?exitPanels:initPanels)[i],immediate));
-  digitTracks.forEach((t,i)=>{
-   digits[i].textContent=values[next][i];
-   if(!exiting){const slot=slots[next][i];target(t,{x:w/2-gridWidth/2+(slot%2)*(cell+12),y:h/2-33.6+Math.floor(slot/2)*33.6,w:cell,h:33.6,opacity:1},immediate)}
-   else{const right=i===1||i===3,bottom=i>=2;target(t,{x:right?w+64-25.445:-64,y:bottom?h+64-33.6:-64,w:25.445,h:33.6,opacity:0},immediate)}
-  });
-  target(copyrightTrack,{x:exiting?-160:64,y:exiting?-105:64},immediate);
-  target(aboutTrack,{x:exiting?w+2:w-64-240,y:exiting?-73:64},immediate);
-  const count=Math.min(4,next+1),serviceHeight=count*16.8+(count-1)*2;
-  target(servicesTrack,{x:exiting?-240:64,y:exiting?h+73-serviceHeight:h-64-serviceHeight,h:serviceHeight},immediate);
-  serviceTracks.forEach((t,i)=>target(t,{x:i<count?0:-200,y:Math.min(i,count-1)*18.8},immediate));
-  const graphHeight=next===0?1:25,loadingHeight=graphHeight+18.8;
-  target(loadingTrack,{x:exiting?w:w-pad-160,y:exiting?h+43-loadingHeight:h-pad-loadingHeight,h:loadingHeight},immediate);
-  lineTracks.forEach((t,i)=>target(t,{w:LINE_WIDTHS[next][i]},immediate));
-  barTracks.forEach((t,i)=>target(t,{h:BAR_HEIGHTS[next][i]},immediate));
-  if(exiting)loader.classList.add('loader-exiting');
+// Classic logo geometry and timing, isolated from the site's header logo.
+function startReferenceLoader(onComplete) {
+ const intro = document.querySelector('.loading-intro');
+ if (!intro) return onComplete();
+ const logo = intro.querySelector('.brand-logo');
+ const pieces = [...logo.querySelectorAll('.brand-piece')];
+ const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+ const mobile = matchMedia('(max-width: 767px)');
+ const steps=[
+   {from:"IN",to:"IN2",duration:.39532357454299927*1e3,delay:0,easing:"CUSTOM_SPRING",mass:10,stiffness:8e3,damping:750},
+   {from:"IN2",to:"IN3",duration:.1599999964237213*1e3,delay:.004000000189989805*1e3,easing:"EASE_OUT"},
+   {from:"IN3",to:"IN4",duration:.5199999809265137*1e3,delay:.1599999964237213*1e3,easing:"LINEAR"},
+   {from:"IN4",to:"IN",duration:0,delay:.30000001192092896*1e3,easing:"INSTANT"}];
+const piece=(z,B,C,r,Y,R,W,K,ut=1)=>({x:z,y:B,h:C,rotation:r,sx:Y,sy:R,tx:W,ty:K,opacity:ut}),middleBar=(z,B,C,r)=>piece(198.5,z+B/2,B,0,.22440943121910095,C,.3779527246952057,r),movingBar=(z,B,C,r,Y,R,W=.6889763474464417)=>piece(z,B,C,r,.22440946102142334,Y,W,R),curvedBar=(z,B,C,r,Y)=>piece(z,B,C,r,.24483934044837952,Y,.06224728748202324,.6358381509780884),seamPatch=(z,B,C)=>piece(275.5,z+B/2,B,0,1,1,0,0,C);
+ const poses=[
+   [middleBar(17,156,.9017341136932373,.09826589375734329),movingBar(275.5,95,156,0,.9017341136932373,.09826589375734329),curvedBar(121.5,141.5,63,0,.364161878824234),seamPatch(148,9,0)],
+   [middleBar(0,173,1,0),movingBar(121.5,86.5,173,0,1,0),curvedBar(275.5,141.5,63,0,.3641618490219116),seamPatch(148,9,0)],
+   [middleBar(16,141,.8150289058685303,.09248554706573486),movingBar(121.5,86.5,141,180,.8150289058685303,.09249260276556015,.6889532804489136),curvedBar(275.5,133.5,47,180,.27167630195617676),seamPatch(148,9,1)],
+   [middleBar(16,141,.8150289058685303,.09248554706573486),movingBar(121.5,141.5,63,180,.364161878824234,7048467523418367e-21,.6889532804489136),curvedBar(275.5,39.5,47,180,.27167630195617676),seamPatch(63,94,1)]
+ ];
+ const interpolate=(z,B,C)=>Object.fromEntries(Object.keys(z).map(r=>{const Y=r;return[Y,z[Y]+(B[Y]-z[Y])*C]}));
+function easeOut(z){let B=0,C=1;for(let Y=0;Y<24;Y++){const R=(B+C)/2;3*(1-R)*R*R*.58+R*R*R<z?B=R:C=R}const r=(B+C)/2;return 3*(1-r)*r*r+r*r*r}
+function spring(z){const{mass:B,stiffness:C,damping:r}=steps[0],Y=r/(2*B),R=Math.sqrt(C/B),W=Math.sqrt(Y*Y-R*R),K=-Y+W,ut=-Y-W,rt=z/1e3;return 1-(ut*Math.exp(K*rt)-K*Math.exp(ut*rt))/(ut-K)}
+ let scale=1, frame=0, start=0, done=false;
+ function resize(){
+   const rect=logo.getBoundingClientRect();
+   scale=Math.max(.001,Math.min(rect.width/211,rect.height/173));
+   logo.style.setProperty('--brand-scale',scale);
  }
- const r1=(-80+Math.sqrt(4400))/2,r2=(-80-Math.sqrt(4400))/2;
- function update(dt){for(const t of tracks){for(const k in t.current){const error=t.current[k]-t.target[k],v=t.velocity[k],a=(v-r2*error)/(r1-r2),b=(r1*error-v)/(r1-r2);t.current[k]=t.target[k]+a*Math.exp(r1*dt)+b*Math.exp(r2*dt);t.velocity[k]=a*r1*Math.exp(r1*dt)+b*r2*Math.exp(r2*dt)}t.render(t.el,t.current)}}
- setPhase(0,true);update(0);
- const resize=()=>{if(!finished){setPhase(phase,true);update(0)}};addEventListener('resize',resize);
- Promise.all([document.fonts.load('700 24px LoaderSpace'),document.fonts.load('500 12px LoaderInter')]).catch(()=>{}).then(()=>{
-  const started=performance.now();let previous=started;
-  function tick(now){
-   if(finished)return;const elapsed=now-started;let cursor=previous;
-   while(phase<5&&started+(phase+1)*800<=now){const boundary=started+(phase+1)*800;update(Math.max(0,(boundary-cursor)/1000));cursor=boundary;setPhase(phase+1)}
-   update(Math.max(0,(now-cursor)/1000));previous=now;
-   if(elapsed<5400)requestAnimationFrame(tick);
-   else{finished=true;removeEventListener('resize',resize);loader.hidden=true;loader.dataset.phase='complete';onComplete()}
-  }
-  requestAnimationFrame(tick);
+ function draw(parts){
+   parts.forEach((p,i)=>{
+     let left=p.x-121.5, top=p.y-p.h/2, height=p.h;
+     // Keep the moving patch flush with the third mask at fractional scales.
+     if(i===3 && p.opacity>0 && Math.abs(parts[2].rotation-180)<.001){
+       const prev=parts[2],bottom=top+height;
+       left=prev.x-121.5;
+       top=Math.min(top,prev.y+prev.h/2-.75/scale);
+       height=bottom-top;
+     }
+     const style=pieces[i].style;
+     style.width='57px';
+     style.height=height+'px';
+     style.transform='translate('+left+'px,'+top+'px) rotate('+p.rotation+'deg)';
+     style.opacity=p.opacity;
+     if(i<3){
+       style.maskSize=57/p.sx+'px '+p.h/p.sy+'px';
+       style.maskPosition=-57*p.tx/p.sx+'px '+(-p.h*p.ty/p.sy)+'px';
+     }
+   });
+ }
+ function tick(now){
+   if(done || document.hidden || reduce.matches) return;
+   let elapsed=now-start;
+   for(const [i,step] of steps.entries()){
+     const end=step.delay+step.duration;
+     if(elapsed<end){
+       if(elapsed<step.delay) draw(poses[i]);
+       else{
+         const ms=elapsed-step.delay, t=Math.min(1,ms/step.duration);
+         const amount=i===0?spring(ms):i===1?easeOut(t):t;
+         draw(poses[i].map((p,k)=>interpolate(p,poses[(i+1)%4][k],amount)));
+       }
+       frame=requestAnimationFrame(tick);
+       return;
+     }
+     elapsed-=end;
+   }
+   draw(poses[0]);
+   start=now-elapsed;
+   frame=requestAnimationFrame(tick);
+ }
+ function restart(){
+   cancelAnimationFrame(frame);
+   draw(poses[0]);
+   start=performance.now();
+   if(!document.hidden && !reduce.matches) frame=requestAnimationFrame(tick);
+ }
+ const observer=new ResizeObserver(resize);
+ const prevent=e=>e.preventDefault();
+ function finish(){
+   if(done)return;
+   done=true;
+   clearTimeout(timer);
+   cancelAnimationFrame(frame);
+   observer.disconnect();
+   document.removeEventListener('visibilitychange',restart);
+   reduce.removeEventListener('change',finish);
+   window.removeEventListener('wheel',prevent);
+   window.removeEventListener('touchmove',prevent);
+   intro.remove();
+   onComplete();
+ }
+ intro.addEventListener('animationend',e=>{
+   if(e.animationName==='intro-reduced-out' ||
+     (e.animationName==='intro-panel-lift' && e.target.dataset.introPanel===(mobile.matches?'3':'5'))) finish();
  });
+ window.addEventListener('wheel',prevent,{passive:false});
+ window.addEventListener('touchmove',prevent,{passive:false});
+ document.addEventListener('visibilitychange',restart);
+ reduce.addEventListener('change',finish);
+ const timer=setTimeout(finish,reduce.matches?500:2100);
+ document.body.classList.add('reference-intro');
+ intro.classList.add('running');
+ observer.observe(logo);
+ resize();
+ restart();
 }

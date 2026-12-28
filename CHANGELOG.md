@@ -1,10 +1,17 @@
 # 포트폴리오 변경 기록
 
+## V60 · 2026-12-29
+
+- 홈 첫 로딩을 [클래식 사이트](https://wooseok-portfolio-classic.tata3891.workers.dev/)의 검은 패널, 흰색 로고 모션, WOOSEOK JIN 문구로 교체했다. 기존 홈 본문과 상세 페이지는 유지했다.
+- index.html, loader.js, classic-intro.css와 assets/instrument-serif.ttf를 사용한다. 원본과 동일한 기존 로고 마스크 두 장을 재사용했다.
+- Chrome에서 1440px, 390px 및 동작 줄이기 설정으로 원본과 로고 위치, 글자 크기, 자간, 패널 수와 시작 간격, 종료 동작을 비교했다. 로컬 미리보기 포트는 4260이다.
+
 ## V59 · 2026-12-26
 
 - sealife-v47.css에서 SEA LIFE 랜딩 페이지와 배경 모티프를 담은 이미지(8719:11898)만 마우스 오버 확대에서 제외했다. 맥북 프레임과 이미지의 상대 위치를 유지한다.
 - 클릭 확대와 다른 이미지의 호버 효과는 유지했다. README.txt에 버전을 반영했다.
 - Chrome 1400px 및 900px에서 화면 중앙과 양쪽 배경 호버 전후 이미지와 프레임 위치 및 크기가 동일함을 확인했다.
+- [9ed2dbf](https://github.com/wooseok0205/wooseok-portfolio/commit/9ed2dbfacf4b7cc886b743694b52a7c6bd71ef93) Cloudflare 배포 후 운영 CSS 일치와 두 화면 폭에서의 호버 검사를 확인했다.
 
 ## V58 · 2026-12-21
 
