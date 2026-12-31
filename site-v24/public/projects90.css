@@ -1,0 +1,73 @@
+/* The hero sticks at its final frame while the cards share a second sticky stage. */
+#top .showcase78{position:relative;background:#000;isolation:isolate}
+#top .showcase78 fluid-hero{position:sticky;top:-615vh;top:-615svh}
+#top .showcase78 #projects{position:relative;margin:-225vh 0 0;margin-top:-225svh;padding:0;width:100%;height:875vh;height:875svh;overflow:visible;background:transparent;pointer-events:none}
+#top .showcase78 .work-heading{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#top #projects .project-grid{position:sticky;top:0;margin:0;padding:0;width:100%;height:100vh;height:100svh;display:block;overflow:hidden}
+#top #projects .step78{position:absolute;inset:0;display:grid;place-items:center;background:black;visibility:hidden;pointer-events:none;overflow:hidden}
+#top #projects .step78.shown{visibility:visible;pointer-events:auto}
+#top #projects .step78 .project{position:relative;display:block;inset:auto;grid-area:1/1;margin:0;padding:0;width:min(91.66667vw,131vh);width:min(91.66667vw,131svh);height:auto;aspect-ratio:1760/1208;overflow:hidden;opacity:1;transform:none;transition:none;pointer-events:auto}
+#top #projects .project:focus-visible{outline:2px solid #03eaff;outline-offset:4px}
+#top .showcase78 #projects .project-grid{grid-template:none}
+
+/* Dadok shares the final 125svh of the hero. Each following panel travels 135svh. */
+#top #projects .step78:first-child{background:transparent;pointer-events:none;grid-template:100% / 100%}
+#top #projects .step78 .project.dadok{width:100%;height:100%;aspect-ratio:auto;transform-origin:center;will-change:transform}
+
+#top #projects .step78{grid-template:100% / 100%}
+#top #projects .step78 .project{width:100%;height:100%;aspect-ratio:auto}
+#top #projects .step78 .project-card-image{inset:0;width:100%;height:100%;object-fit:cover}
+#top #projects .dadok-hover-v52>video.follow80{opacity:0;transition:opacity .22s ease-out}
+#top #projects .dadok-hover-v52>video.follow80.active80{opacity:1}
+@media(prefers-reduced-motion:reduce){#top #projects .dadok-hover-v52>video.follow80{transition:none}}
+
+/* Figma 9411:2510 — 1760 × 1208. Keep the caption above both hover videos. */
+#top #projects .project-caption81{
+  position:absolute;inset:0;z-index:3;pointer-events:none;
+  background:linear-gradient(180deg,#81484800 50%,#00000099 96.978%);
+  display:flex;align-items:flex-end;padding:0 0 5.13245svh 4.54545%;
+  color:white;font:600 max(30px,4.54545vw)/1 Pretendard,sans-serif;
+  letter-spacing:-.05em;white-space:nowrap;
+}
+#top .fluid-points .points-baseline{
+  display:inline-block;position:relative;width:0;height:0;vertical-align:baseline;
+}
+#top .fluid-points .points-down{
+  position:absolute;left:.4em;bottom:-.054em;
+  width:.86em;height:1.032em;pointer-events:none;
+}
+
+@media(min-width:768px){#top .fluid-points .points-down{bottom:calc(-.054em - 1px)}}
+
+@media(prefers-reduced-motion:no-preference){
+  #top #projects .dadok-hover-v52.is-visible{transition:opacity .12s ease-out}
+}
+@font-face{font-family:Prosto;src:url('/assets/mail87/prosto.ttf') format('truetype');font-display:swap}
+#projects .mail87{position:absolute;inset:0;pointer-events:none;overflow:hidden;color:white}
+.mail87 .hands87{position:absolute;top:50%;left:0;width:100%;aspect-ratio:1920/1030;transform:translateY(-50%)}
+
+.mail87 .hands87 img{filter:url("#hand-alpha90");position:absolute;display:block;height:auto}
+.mail87 .left87{width:34.6875%;left:0;bottom:0}
+.mail87 .right87{width:32.96875%;right:0;top:4.95146%}
+#projects .mail87 h2,#projects .mail87 .address87{opacity:0;transform:translateY(36px);transition:opacity .18s,transform .18s}
+#projects .mail87.complete h2,#projects .mail87.complete .address87{opacity:1;transform:none;transition:opacity .32s,transform .42s cubic-bezier(.18,.85,.22,1)}
+#projects .mail87.complete .address87{transition-delay:.18s}
+@media(prefers-reduced-motion:reduce){#projects .mail87 :is(h2,.address87){transition:none!important;transform:none!important}}
+
+#projects .mail87 h2,#projects .address87{position:absolute;left:0;width:100%;text-align:center;margin:0;white-space:nowrap}
+#projects .mail87 h2{top:13.68932%;left:.052083%;font:400 min(8.33333vw,15.534svh)/1 Prosto,sans-serif;letter-spacing:-.05em}
+#projects .address87{top:76.019%;display:flex;align-items:center;justify-content:center;color:#2dedfa;font:400 min(2.29167vw,4.272svh)/1 Prosto,sans-serif;letter-spacing:-.022727em;padding:.22727em 0 .22727em .22727em;box-sizing:border-box;gap:.36364em}
+#projects .address87 a,#projects .address87 button{font:inherit;letter-spacing:inherit;color:inherit;pointer-events:auto}
+#projects .address87 button{position:relative;display:grid;place-items:center;background:none;border:none;cursor:pointer;padding:0;width:1em;height:1em}
+#projects .address87 button::before{content:"";position:absolute;inset:-10px}
+#projects .address87 img{width:.953em;transform:scaleX(-1)}
+#projects .address87 output{position:absolute;top:115%;left:0;width:100%;font:500 15px Pretendard,sans-serif;color:white}
+@media(max-aspect-ratio:1/1){
+ #projects .mail87 h2{top:18%;font-size:13vw}
+ #projects .address87{top:73%;font-size:5.2vw}
+ .mail87 .hands87{width:125%;left:-12.5%}
+}
+
+body[data-page="home"] .site-surface{background:black}
+
+html:has(body[data-page="home"]),body[data-page="home"]{background:#000}

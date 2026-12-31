@@ -117,11 +117,130 @@ initPageContent();
 if(initialIsHome)startReferenceLoader(()=>{document.body.classList.remove('booting');document.body.classList.add('loaded');sizeAssets()});
 
 // The reference uses Lenis-style wheel easing (lerp 0.1).
+function heroLimit(){
+  const hero=document.querySelector('main#top fluid-hero');
+  return hero ? hero.parentElement.offsetHeight-hero.firstElementChild.offsetHeight+80 : 80;
+}
+function loadHero(){
+  if(!document.querySelector('fluid-hero') || document.querySelector('script[src="/hero101.js"]'))return;
+  const script=document.createElement('script');
+  script.src='/hero101.js';
+  document.head.append(script);
+}
+loadHero();
 let targetScroll=scrollY,animatedScroll=scrollY,scrollFrame=0;
-function animateScroll(){animatedScroll+=(targetScroll-animatedScroll)*.1;if(Math.abs(targetScroll-animatedScroll)<.5){animatedScroll=targetScroll;scrollTo(0,animatedScroll);scrollFrame=0;return}scrollTo(0,animatedScroll);scrollFrame=requestAnimationFrame(animateScroll)}
-function goTo(y){targetScroll=Math.max(0,Math.min(y,document.documentElement.scrollHeight-innerHeight));if(reducedMotion){scrollTo(0,targetScroll);return}animatedScroll=scrollY;if(!scrollFrame)scrollFrame=requestAnimationFrame(animateScroll)}
-addEventListener('wheel',event=>{if(document.body.classList.contains('routing')||reducedMotion||event.ctrlKey||document.querySelector('dialog[open]')||document.body.classList.contains('booting')||document.querySelector('.mobile-menu.open')||event.target.closest('input,textarea'))return;if(!matchMedia('(pointer:fine)').matches)return;event.preventDefault();if(!scrollFrame)animatedScroll=targetScroll=scrollY;targetScroll=Math.max(0,Math.min(targetScroll+event.deltaY*(event.deltaMode===1?16:event.deltaMode===2?innerHeight:1),document.documentElement.scrollHeight-innerHeight));if(!scrollFrame)scrollFrame=requestAnimationFrame(animateScroll)},{passive:false});
-addEventListener('scroll',()=>{const header=document.querySelector('#header'),next=scrollY>80;if(header.classList.contains('scrolled')!==next){header.classList.toggle('scrolled',next);layoutNavigation();}if(!scrollFrame)targetScroll=animatedScroll=scrollY},{passive:true});
+let lastHomeTick=0;
+function animateScroll(now){
+  let gain=.1;
+  if(document.body.dataset.page==='home'){
+    const dt=now-lastHomeTick;
+    lastHomeTick=now;
+    gain=1-Math.exp(-(dt>65?16.67:dt)/158.2);
+  }
+  animatedScroll+=(targetScroll-animatedScroll)*gain;if(Math.abs(targetScroll-animatedScroll)<.5){animatedScroll=targetScroll;scrollTo(0,animatedScroll);scrollFrame=0;return}scrollTo(0,animatedScroll);scrollFrame=requestAnimationFrame(animateScroll)}
+function goTo(y){clearStops();targetScroll=Math.max(0,Math.min(y,document.documentElement.scrollHeight-innerHeight));if(reducedMotion){scrollTo(0,targetScroll);return}animatedScroll=scrollY;if(!scrollFrame)scrollFrame=requestAnimationFrame(animateScroll)}
+// Discard the overshoot and inertia of the gesture that reached a title.
+let wheelStop=null,lastWheel=-Infinity,lastDelta=0,wheelStopFalling=false,keyStop=null,touchStop=null;
+// Shared pixel boundaries prevent a fractional viewport from exposing the next card.
+function sceneStops(hero){
+  const h=hero.firstElementChild.offsetHeight;
+  const lastHero=hero.offsetHeight-h;
+  const end=hero.parentElement.offsetHeight-h;
+  const music=Math.round(lastHero+2.7*h);
+  return [1.24,3.42,4.9].map(v=>Math.round(lastHero*v/6.15))
+    .concat(lastHero,Math.round((lastHero+music)/2),music,end);
+}
+function readingStop(y){
+  const hero=document.querySelector('main#top fluid-hero');
+  if(!hero||document.body.dataset.page!=='home')return null;
+  const top=Math.round(hero.parentElement.getBoundingClientRect().top+scrollY);
+  for(const offset of sceneStops(hero)){
+    const stop=top+offset;
+    if(y<stop-1)return stop;
+  }
+  return null;
+}
+function clearStops(){wheelStop=keyStop=touchStop=null;lastWheel=-Infinity;lastDelta=0;wheelStopFalling=false}
+function ignoresInput(event){
+  return document.body.classList.contains('routing')||event.ctrlKey||document.querySelector('dialog[open]')||
+    document.body.classList.contains('booting')||document.querySelector('.mobile-menu.open')||
+    event.target.closest?.('input,textarea,select,[contenteditable=true]');
+}
+addEventListener('wheel',event=>{
+  if(ignoresInput(event)||!event.deltaY)return;
+  const fine=matchMedia('(pointer:fine)').matches;
+  const delta=event.deltaY*(event.deltaMode===1?16:event.deltaMode===2?innerHeight:1);
+  const elapsed=event.timeStamp-lastWheel;
+  const previous=lastDelta;
+  lastWheel=event.timeStamp;
+  lastDelta=delta;
+  touchStop=keyStop=null;
+  if(delta<0&&wheelStop!==null){
+    // Reverse from the visible position, not a pending easing target.
+    wheelStop=null;
+    targetScroll=animatedScroll=scrollY;
+  }
+  if(wheelStop!==null){
+    const stale=!scrollFrame&&Math.abs(scrollY-wheelStop)>2;
+    // WheelEvent has no reliable gesture-end marker. A fading trackpad
+    // tail is different from a new push, even with no idle gap.
+    const decaying=delta<previous*.94;
+    const restarted=delta>=Math.max(4,previous*1.45,previous+2)
+      && (wheelStopFalling||elapsed>=45);
+    const distinctTick=event.deltaMode!==0||
+      (delta>=32&&Math.abs(previous-delta)<.01&&elapsed>=35);
+    const fresh=elapsed>=165||(elapsed>=85&&(!decaying||delta>=12))||restarted||distinctTick;
+    if(!stale&&!fresh){
+      if(decaying)wheelStopFalling=true;
+      event.preventDefault();
+      return;
+    }
+    // Keep the running interpolator. Only the new input extends its target.
+    wheelStop=null;
+  }
+  const base=scrollFrame?targetScroll:scrollY;
+  let next=base+delta;
+  const stop=delta>0?readingStop(base):null;
+  if(stop!==null&&next>=stop-1){
+    wheelStopFalling=elapsed<85&&delta<previous*.94;
+    next=wheelStop=stop;
+  }else if(reducedMotion||!fine)return;
+  event.preventDefault();
+  if(!scrollFrame)animatedScroll=scrollY;
+  targetScroll=Math.max(0,Math.min(next,document.documentElement.scrollHeight-innerHeight));
+  if(reducedMotion||!fine)scrollTo(0,targetScroll);
+  else if(!scrollFrame)scrollFrame=requestAnimationFrame(animateScroll);
+},{passive:false});
+// Leave native touch panning intact; clamp the fling until a new touch.
+let touchStartY=0;
+addEventListener('touchstart',event=>{
+  touchStartY=event.touches[0].clientY;
+  clearStops();
+  if(!ignoresInput(event)&&event.touches.length===1)touchStop=readingStop(scrollY);
+},{passive:true});
+addEventListener('touchmove',event=>{
+  if(touchStop!==null&&scrollY>=touchStop-1&&event.touches.length===1){
+    if(event.touches[0].clientY<touchStartY&&event.cancelable)event.preventDefault();
+  }
+},{passive:false});
+addEventListener('scroll',()=>{
+  if(touchStop!==null&&scrollY>touchStop)scrollTo(0,touchStop);
+},{passive:true});
+addEventListener('pointerdown',clearStops,{passive:true});
+addEventListener('resize',clearStops);
+addEventListener('keydown',event=>{
+  if(ignoresInput(event)||event.altKey||event.metaKey||event.defaultPrevented)return;
+  if(!event.repeat)clearStops();
+  if(!['ArrowDown','PageDown',' '].includes(event.key)||event.shiftKey||event.target.closest?.('button,a'))return;
+  if(keyStop!==null){event.preventDefault();return}
+  const stop=readingStop(scrollY);
+  if(stop===null)return;
+  const next=scrollY+(event.key==='ArrowDown'?40:innerHeight*.88);
+  if(next>=stop-1)keyStop=stop;
+  event.preventDefault();
+  scrollTo(0,Math.min(stop,next));
+});
+addEventListener('scroll',()=>{const header=document.querySelector('#header'),next=scrollY>heroLimit();if(header.classList.contains('scrolled')!==next){header.classList.toggle('scrolled',next);layoutNavigation();}if(!scrollFrame)targetScroll=animatedScroll=scrollY},{passive:true});
 addEventListener('keydown',e=>{if(['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].includes(e.key)){cancelAnimationFrame(scrollFrame);scrollFrame=0;targetScroll=animatedScroll=scrollY}});
 document.addEventListener('click',event=>{const a=event.target.closest('a[href^="#"]');if(!a||a.closest('.page-snapshot'))return;const href=a.getAttribute('href');if(href.length<2)return;const el=document.getElementById(decodeURIComponent(href.slice(1)));if(!el)return;event.preventDefault();closeMenu();const offset=innerWidth<=767?88:document.querySelector('#header').getBoundingClientRect().height+16;goTo(el.id==='top'?0:el.getBoundingClientRect().top+scrollY-offset);history.replaceState({...history.state},'',href)});
 const menuButton=document.querySelector('.menu-button'),menu=document.querySelector('.mobile-menu');
@@ -143,7 +262,7 @@ function fadeInMusic(){
  cancelAnimationFrame(musicFade);
  const started=performance.now(),initial=audio.volume;
  function tick(now){
-  const progress=Math.min(1,(now-started)/fadeDuration);
+  const progress=Math.max(0,Math.min(1,(now-started)/fadeDuration));
   audio.volume=initial+(musicVolume-initial)*progress;
   if(progress<1&&!audio.paused)musicFade=requestAnimationFrame(tick);
  }
@@ -191,18 +310,18 @@ function unlockMusicOnScroll(event){
  if(!event.isTrusted||musicMutedByUser||musicStarting||!audio.paused||document.body.classList.contains('booting'))return;
  // Smooth-scroll frames also emit scroll events; only retry these after an
  // actual activating gesture, never because code scrolled the page on load.
- if(event.type==='scroll'&&!navigator.userActivation?.hasBeenActive)return;
+ if(event.type==='scroll'&&!navigator.userActivation?.hasBeenActive&&!scrollFrame)return;
  const now=performance.now();
  if(now-lastScrollMusicAttempt<2000)return;
  lastScrollMusicAttempt=now;
  startMusic();
 }
-['wheel','touchmove','scroll'].forEach(event=>addEventListener(event,unlockMusicOnScroll,{passive:true}));
+['wheel','touchmove','scroll'].forEach(event=>addEventListener(event,unlockMusicOnScroll,{passive:true,capture:true}));
 // Retry after clicks, touch releases, or keyboard actions if still blocked.
 addEventListener('click',unlockMusic,{capture:true});
 addEventListener('touchend',unlockMusic,{capture:true,passive:true});
 addEventListener('keydown',unlockMusic,{capture:true});
-startMusic();
+if(document.body.dataset.page!=='home')startMusic();
 const hoverAudio=new Audio('/assets/hover.wav');hoverAudio.volume=.04;
 document.addEventListener('pointerover',event=>{const el=event.target.closest('a,button');if(el&&!el.contains(event.relatedTarget)&&!audio.paused){hoverAudio.currentTime=0;hoverAudio.play().catch(()=>{})}});
 
@@ -218,8 +337,8 @@ dialog.addEventListener('close',()=>{document.body.style.overflow='';previousFoc
 let touchStart=0;dialog.addEventListener('touchstart',e=>touchStart=e.changedTouches[0].screenX,{passive:true});dialog.addEventListener('touchend',e=>{const delta=e.changedTouches[0].screenX-touchStart;if(Math.abs(delta)>60)step(delta<0?1:-1)},{passive:true});
 
 document.addEventListener('submit',event=>{const form=event.target;if(!form.matches('.contact-form,.contact-page-form'))return;event.preventDefault();const data=new FormData(form),email=data.get('email')||'',name=data.get('name')||'',message=data.get('message')||'';const subject=encodeURIComponent('Portfolio — Let’s start a conversation');const body=encodeURIComponent('안녕하세요, 진우석님.\n\n이름: '+name+'\n회신 이메일: '+email+'\n\n문의 내용:\n'+message);location.href='mailto:tata3891@naver.com?subject='+subject+'&body='+body;form.querySelector('.form-status').textContent='메일 앱에서 내용을 확인한 뒤 전송해 주세요.'});
-document.addEventListener('click',event=>{const filter=event.target.closest('[data-filter]');if(!filter)return;const main=filter.closest('main');main.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b===filter)));let count=0;main.querySelectorAll('.journal-card').forEach(card=>{card.hidden=filter.dataset.filter!=='All'&&card.dataset.category!==filter.dataset.filter;if(!card.hidden)count++});main.querySelector('.filter-status').textContent=filter.dataset.filter+' 카테고리, '+count+'개의 글';});
-window.portfolio={mount(){cancelAnimationFrame(scrollFrame);scrollFrame=0;targetScroll=animatedScroll=scrollY;document.querySelector('#header').classList.toggle('scrolled',scrollY>80);initPageContent();layoutNavigation()},closeMenu,stopScroll(){cancelAnimationFrame(scrollFrame);scrollFrame=0;targetScroll=animatedScroll=scrollY}};
+
+window.portfolio={sceneStops,goTo,mount(){clearStops();loadHero();cancelAnimationFrame(scrollFrame);scrollFrame=0;targetScroll=animatedScroll=scrollY;document.querySelector('#header').classList.toggle('scrolled',scrollY>heroLimit());initPageContent();layoutNavigation()},closeMenu,stopScroll(){cancelAnimationFrame(scrollFrame);scrollFrame=0;targetScroll=animatedScroll=scrollY}};
 
 // Load the new case runtime only when the Dadok detail is mounted.
 (()=>{function dadokMount(){const root=document.querySelector('.dadok-case');if(!root)return;if(window.dadokPortfolio){window.dadokPortfolio.mount(root);return}if(!document.querySelector('script[data-dadok-runtime]')){const script=document.createElement('script');script.src='/dadok-v46.js';script.dataset.dadokRuntime='true';script.onload=()=>{const current=document.querySelector('.dadok-case');if(current)window.dadokPortfolio.mount(current)};document.head.append(script)}}const mount=window.portfolio.mount;window.portfolio.mount=function(...args){const value=mount.apply(this,args);dadokMount();return value};dadokMount()})();
@@ -228,7 +347,7 @@ window.portfolio={mount(){cancelAnimationFrame(scrollFrame);scrollFrame=0;target
 
 (()=>{function youtubeMount(){const root=document.querySelector(".youtube-case-v49");if(!root)return;if(!document.querySelector('link[href="/youtube-v51.css"]')){const css=document.createElement("link");css.rel="stylesheet";css.href="/youtube-v51.css";document.head.append(css)}if(window.youtubePortfolioV49){window.youtubePortfolioV49.mount(root);return}if(!document.querySelector("script[data-youtube49-runtime]")){const s=document.createElement("script");s.src="/youtube-v51.js";s.dataset.youtube49Runtime="true";s.onload=()=>{const current=document.querySelector(".youtube-case-v49");if(current)window.youtubePortfolioV49.mount(current)};document.head.append(s)}}const mount=window.portfolio.mount;window.portfolio.mount=function(...args){const result=mount.apply(this,args);youtubeMount();return result};youtubeMount()})();
 
-(()=>{function hoverMount(){if(!document.querySelector('main[data-home-revision] .project.dadok,main.projects-list-v50 .project50-card.dadok'))return;if(window.dadokHoverV52){window.dadokHoverV52.mount();return}if(!document.querySelector('script[data-dadok-hover52]')){const s=document.createElement('script');s.src='/dadok-hover-v52.js';s.dataset.dadokHover52='true';s.onload=()=>window.dadokHoverV52.mount();document.head.append(s)}}const mount=window.portfolio.mount;window.portfolio.mount=function(...args){const result=mount.apply(this,args);if(window.dadokHoverV52)window.dadokHoverV52.mount();else hoverMount();return result};hoverMount()})();
+(()=>{function hoverMount(){if(!document.querySelector('main[data-home-revision] .project.dadok,main.projects-list-v50 .project50-card.dadok'))return;if(window.dadokHoverV52){window.dadokHoverV52.mount();return}if(!document.querySelector('script[data-dadok-hover52]')){const s=document.createElement('script');s.src='/dadok-hover-v80.js';s.dataset.dadokHover52='true';s.onload=()=>window.dadokHoverV52.mount();document.head.append(s)}}const mount=window.portfolio.mount;window.portfolio.mount=function(...args){const result=mount.apply(this,args);if(window.dadokHoverV52)window.dadokHoverV52.mount();else hoverMount();return result};hoverMount()})();
 
 // Shared Contributions upgrades both direct loads and client-side navigation.
 (()=>{const script=document.createElement('script');script.src='/contributions-v53.js';document.head.append(script)})();

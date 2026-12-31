@@ -1,0 +1,51 @@
+fluid-hero{display:block;height:715vh;height:715svh;background:black;color:white;--leave:1}
+.fluid-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;isolation:isolate}
+.fluid-stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.fluid-copy,.fluid-next{position:absolute;opacity:var(--leave);font-size:clamp(13px,1.04167vw,26px)!important;font-weight:500;line-height:1.2;letter-spacing:-.05em;transform:translateY(calc((1 - var(--leave))* -44px))}
+.fluid-copy{bottom:6.92%;left:4.1667%;mix-blend-mode:difference;word-break:keep-all}
+.fluid-copy p{margin:0 0 .4em;font:inherit!important}
+.fluid-next{bottom:7.69%;right:4.375%;display:flex;align-items:center;gap:.2em;color:#03eaff;cursor:pointer}
+.fluid-next img{width:1.2em}
+body[data-page=home] #header:not(.scrolled){background:transparent;backdrop-filter:none;filter:invert(1);mix-blend-mode:difference}
+body[data-page=home] #header:not(.scrolled)::before{display:none}
+body[data-page=home] #header:not(.scrolled) .portfolio-label>span{font-size:0!important}
+body[data-page=home] #header:not(.scrolled) .portfolio-label>span:before{content:"WOOSEOK JIN  •  2027";font-size:max(12px,.8333vw);letter-spacing:normal}
+#top fluid-hero+.work{position:relative;background:black;color:white}
+#top fluid-hero+.work .work-heading{filter:invert(1);color:black}
+@media(max-width:767px){
+ .fluid-copy{left:20px;right:20px;bottom:14%;line-height:1.45}
+ .fluid-next{right:20px;bottom:5%}
+}
+fluid-hero .fluid-next{background:transparent;border:0;padding:0}
+body[data-page=home] #header:not(.scrolled) .portfolio-label{white-space:nowrap;width:auto;gap:1.5vw}
+@media(min-width:1025px){
+ body[data-page=home] #header:not(.scrolled) .primary-nav a[href="/journal/"]{display:none}
+ body[data-page=home] #header:not(.scrolled):not(.hero-row) .primary-nav a:last-child{--nav-y:max(48px,72rem)!important}
+}
+@media(min-width:1025px){
+}
+@media(min-width:1025px){
+ body[data-page=home] #header.hero-row:not(.scrolled) .discipline{opacity:0;transform:translateY(-16px);pointer-events:none;transition:opacity .22s ease,transform .42s var(--ease)}
+ body[data-page=home] #header:not(.scrolled) .primary-nav>a{transition:transform .62s var(--ease)}
+ body[data-page=home] #header.hero-row:not(.scrolled) .primary-nav>a{--nav-y:0px!important}
+ body[data-page=home] #header.hero-row:not(.scrolled) .primary-nav>a:nth-child(2){--nav-x:clamp(74px,5vw,106px)!important}
+ body[data-page=home] #header.hero-row:not(.scrolled) .primary-nav>a:last-child{--nav-x:clamp(140px,9.5vw,200px)!important}
+}
+@media(prefers-reduced-motion:reduce){
+ body[data-page=home] #header .primary-nav>a,body[data-page=home] #header .discipline{transition:none!important}
+}
+.fluid-title,.fluid-story,.fluid-points{position:absolute;mix-blend-mode:difference;color:white;margin:0}
+.fluid-title{top:54.8%;left:50%;transform:translate(-50%,-50%);text-align:center;white-space:nowrap}
+.fluid-title h1{font:700 min(6.875vw,13vh)/1 Pretendard,sans-serif!important;letter-spacing:-.0303em;margin:0}
+.fluid-title span{display:block;font:inherit!important;letter-spacing:inherit}
+.fluid-title span,.fluid-story h2,.fluid-story p,.fluid-points{opacity:0;will-change:transform,opacity}
+.fluid-story{right:4.17%;bottom:7.175%;font:500 clamp(13px,1.04167vw,30px)/1.2 Pretendard,sans-serif!important;letter-spacing:-.05em;word-break:keep-all}
+.fluid-points{left:4.17%;bottom:7.175%;font:600 3.125vw/1 Pretendard,sans-serif!important;letter-spacing:-.06667em}
+@media(max-width:767px){
+ .fluid-title h1{font-size:10.7vw!important}
+ .fluid-story{left:20px;right:20px;line-height:1.5!important}
+ .fluid-points{left:20px;font-size:8vw!important}
+}
+.fluid-story h2{font:500 max(23px,2.08333vw)/1.2 Pretendard,sans-serif!important;letter-spacing:-.025em;margin:0 0 1.04167vw}
+.fluid-story p{font:inherit!important;letter-spacing:inherit;margin:0}
+@media(max-width:767px){.fluid-story h2{font-size:5.6vw!important;margin-bottom:12px}}
