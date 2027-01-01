@@ -9,7 +9,7 @@ fluid-hero{display:block;height:715vh;height:715svh;background:black;color:white
 body[data-page=home] #header:not(.scrolled){background:transparent;backdrop-filter:none;filter:invert(1);mix-blend-mode:difference}
 body[data-page=home] #header:not(.scrolled)::before{display:none}
 body[data-page=home] #header:not(.scrolled) .portfolio-label>span{font-size:0!important}
-body[data-page=home] #header:not(.scrolled) .portfolio-label>span:before{content:"WOOSEOK JIN  •  2027";font-size:max(12px,.8333vw);letter-spacing:normal}
+body[data-page=home] #header:not(.scrolled) .portfolio-label>span:before{content:"WOOSEOK JIN  •  2027";font-size:var(--header-type,max(12px,.8333vw));letter-spacing:normal}
 #top fluid-hero+.work{position:relative;background:black;color:white}
 #top fluid-hero+.work .work-heading{filter:invert(1);color:black}
 @media(max-width:767px){

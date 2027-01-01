@@ -122,9 +122,9 @@ function heroLimit(){
   return hero ? hero.parentElement.offsetHeight-hero.firstElementChild.offsetHeight+80 : 80;
 }
 function loadHero(){
-  if(!document.querySelector('fluid-hero') || document.querySelector('script[src="/hero101.js"]'))return;
+  if(!document.querySelector('fluid-hero') || document.querySelector('script[src="/hero103.js"]'))return;
   const script=document.createElement('script');
-  script.src='/hero101.js';
+  script.src='/hero103.js';
   document.head.append(script);
 }
 loadHero();

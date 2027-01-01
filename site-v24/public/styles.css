@@ -196,3 +196,13 @@ body.booting{overflow-y:scroll;overflow-x:hidden}
 @media(min-width:768px) and (max-width:1024px){
  .header .primary-nav,.header.scrolled .primary-nav{top:24.5px}
 }
+
+/* V105: keep contact links at the Projects size. */
+@media(min-width:768px){
+ #header{--header-type:max(12px,.8333vw)}
+ #header .contact-area>a{font-size:12px!important}
+ #header .portfolio-label>span{font-size:var(--header-type)!important}
+}
+@media(min-width:1025px){
+ #header .contact-area{min-width:calc(130rem + 146px)}
+}
